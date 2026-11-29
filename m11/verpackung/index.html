@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de" data-fach="mathematik">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Das Verpackungswerk · M11</title>
+  <meta name="description" content="Escape durch ein Verpackungswerk: Jede Abteilung gibt einen Code frei, die Schachtel faltet sich Schritt für Schritt. Zum Schluss ein echter Kundenauftrag.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/static/v2/base.css">
+  <link rel="stylesheet" href="/static/v2/farben.css">
+  <link rel="stylesheet" href="/static/katex/katex.min.css">
+  <script defer src="/static/katex/katex.min.js"></script>
+  <script defer src="/static/katex/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+  <script defer src="/static/v2/aha-lib.js"></script>
+  <style>
+    .werk { background: var(--c-surface); border-radius: var(--radius); padding: 16px; margin: 8px 0 22px; box-shadow: var(--shadow); }
+    .strasse { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 12px; flex-wrap: wrap; }
+    .strasse li { flex: 1 1 0; min-width: 92px; text-align: center; font-size: .85rem; padding: 8px 4px; border-radius: 10px;
+      border: 1px solid var(--c-line); background: var(--c-surface-2); color: var(--c-muted); }
+    .strasse li b { display: block; font-size: 1.05rem; color: var(--c-text); }
+    .strasse li.fertig { border-color: var(--c-gain); color: var(--c-gain); font-weight: 700; }
+    .strasse li.jetzt { border: 2px solid var(--c-accent); color: var(--c-text); }
+    /* Schachtel: Netz von oben, Laschen klappen mit jeder Station hoch */
+    /* Schachtel in 3D (CSS) ohne preserve-3d (WebKit rechnet das teils platt): jede Fläche bekommt die ganze Transformation selbst,
+       Drehpunkt = Mitte des Bodens; die Reihenfolge im HTML (Boden, hinten, rechts, links, vorne) regelt, was vorne liegt.
+       Boden 210 × 120 px, Wandhöhe x = 45 px. --l/--t = Lage der Fläche, --f = Faltung (gleiche Funktionsliste, damit sie animiert). */
+    .buehne { position: relative; height: 290px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .kippe { position: relative; width: 210px; height: 120px; perspective: 1000px; }
+    .kippe > div { position: absolute; box-sizing: border-box; border: 1.5px solid var(--c-text); left: var(--l); top: var(--t);
+      transform-origin: calc(105px - var(--l)) calc(60px - var(--t));
+      transform: rotateX(52deg) rotateZ(-24deg) var(--f);
+      background: color-mix(in srgb, var(--viz-2) 30%, var(--c-surface));
+      transition: transform 1.3s cubic-bezier(.3,1.2,.5,1), background 1.3s, opacity .9s; }
+    .kippe .boden { --l: 0px; --t: 0px; --f: translate(0px, 0px); width: 210px; height: 120px; background: color-mix(in srgb, var(--viz-2) 20%, var(--c-surface)); border-style: dashed; border-color: var(--c-muted); }
+    .kippe .oben { --l: 0px; --t: -45px; --f: translateY(-60px) rotateX(0deg) translateY(60px); width: 210px; height: 45px; }
+    .kippe .unten { --l: 0px; --t: 120px; --f: translateY(60px) rotateX(0deg) translateY(-60px); width: 210px; height: 45px; }
+    .kippe .links { --l: -45px; --t: 0px; --f: translateX(-105px) rotateY(0deg) translateX(105px); width: 45px; height: 120px; }
+    .kippe .rechts { --l: 210px; --t: 0px; --f: translateX(105px) rotateY(0deg) translateX(-105px); width: 45px; height: 120px; }
+    .kippe .ecke { width: 45px; height: 45px; border-style: dashed; --f: translate(0px, 0px) rotate(0deg); }
+    .kippe .e1 { --l: -45px; --t: -45px; } .kippe .e2 { --l: 210px; --t: -45px; } .kippe .e3 { --l: -45px; --t: 120px; } .kippe .e4 { --l: 210px; --t: 120px; }
+    .schachtel:not([data-stufe="0"]) .ecke { opacity: 0; }
+    .schachtel:not([data-stufe="0"]) .e1 { --f: translate(-40px, -40px) rotate(-30deg); } .schachtel:not([data-stufe="0"]) .e2 { --f: translate(40px, -40px) rotate(30deg); }
+    .schachtel:not([data-stufe="0"]) .e3 { --f: translate(-40px, 40px) rotate(30deg); } .schachtel:not([data-stufe="0"]) .e4 { --f: translate(40px, 40px) rotate(-30deg); }
+    .schachtel:is([data-stufe="2"],[data-stufe="3"],[data-stufe="4"],[data-stufe="5"]) .oben { --f: translateY(-60px) rotateX(-90deg) translateY(60px); background: color-mix(in srgb, var(--viz-2) 45%, var(--c-surface)); }
+    .schachtel:is([data-stufe="2"],[data-stufe="3"],[data-stufe="4"],[data-stufe="5"]) .unten { --f: translateY(60px) rotateX(90deg) translateY(-60px); background: color-mix(in srgb, var(--viz-2) 55%, var(--c-surface)); }
+    .schachtel:is([data-stufe="3"],[data-stufe="4"],[data-stufe="5"]) .links { --f: translateX(-105px) rotateY(90deg) translateX(105px); background: color-mix(in srgb, var(--viz-2) 62%, var(--c-surface)); }
+    .schachtel:is([data-stufe="3"],[data-stufe="4"],[data-stufe="5"]) .rechts { --f: translateX(105px) rotateY(-90deg) translateX(-105px); background: color-mix(in srgb, var(--viz-2) 40%, var(--c-surface)); }
+    .kippe .band { position: absolute; left: 6px; right: 6px; height: 12px; background: color-mix(in srgb, var(--viz-1) 55%, transparent); opacity: 0; transition: opacity .6s 1.2s; }
+    .kippe .band.b1 { top: -2px; } .kippe .band.b2 { bottom: -2px; }
+    .schachtel:is([data-stufe="3"],[data-stufe="4"],[data-stufe="5"]) .band { opacity: 1; }
+    .marke { position: absolute; font: 800 1.05rem var(--font-head, sans-serif); padding: 4px 12px; border-radius: 8px; opacity: 0; transition: opacity .6s 1s, transform .6s 1s; }
+    .marke.stempel { right: 8%; top: 14%; color: var(--c-gain); border: 3px solid var(--c-gain); transform: rotate(-12deg) scale(1.6); }
+    .marke.etikett { left: 8%; bottom: 10%; color: var(--c-text); background: var(--c-surface); border: 1.5px solid var(--c-text); transform: translateY(10px); }
+    .schachtel:is([data-stufe="4"],[data-stufe="5"]) .stempel { opacity: 1; transform: rotate(-12deg) scale(1); }
+    .schachtel[data-stufe="5"] .etikett { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .kippe > div, .marke { transition: none; } }
+    .werk-stand { text-align: center; color: var(--c-muted); margin: 6px 0 0; }
+
+    .station { background: var(--c-surface); border-radius: var(--radius); padding: 18px; margin: 8px 0 22px; box-shadow: var(--shadow); }
+    .station.zu { opacity: .55; }
+    .station.zu .station-inhalt { display: none; }
+    .station-kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .station-kopf h3 { margin: 0; font-size: 1.15rem; }
+    .schloss { font-size: .9rem; font-weight: 700; color: var(--c-muted); }
+    .station.geloest .schloss { color: var(--c-gain); }
+    .tuer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--c-line); }
+    .tuer input { min-height: 44px; font: inherit; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; padding: 6px 12px; border-radius: 10px;
+      border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-text); width: 11em; }
+    .knopf { min-height: 44px; border-radius: 10px; border: 1px solid var(--c-accent); background: var(--c-accent); color: var(--c-on-accent); font: inherit; font-weight: 700; padding: 8px 16px; cursor: pointer; }
+    .knopf.leise { background: none; color: var(--c-accent); }
+    .meldung { width: 100%; min-height: 1.4em; }
+    .meldung.ok { color: var(--c-gain); font-weight: 700; }
+    .meldung.nein { color: var(--c-loss); font-weight: 700; }
+    .meldung .wo { display: block; font-weight: 400; color: var(--c-text); margin-top: 4px; }
+
+    .auftraege { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+    .auftrag { text-align: left; border: 1px solid var(--c-line); background: var(--c-surface-2); color: var(--c-text); border-radius: 12px; padding: 10px 12px; font: inherit; cursor: pointer; min-height: 44px; }
+    .auftrag b { display: block; color: var(--c-accent); font-size: 1.1rem; }
+    .auftrag.gewaehlt { border: 2px solid var(--c-accent); background: var(--c-mission); }
+    .karte { border-left: 4px solid var(--c-accent); background: var(--c-mission); color: var(--c-mission-text); padding: 12px 14px; border-radius: 0 12px 12px 0; margin: 8px 0 12px; }
+    .karte strong { display: block; font-size: 1.1rem; }
+    .eingaben { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin: 10px 0; }
+    .eingaben label { display: flex; flex-direction: column; font-size: .9rem; color: var(--c-muted); gap: 4px; }
+    .eingaben input { min-height: 44px; width: 6.5em; font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-text); }
+    svg.vplot { display: block; width: 100%; max-width: 560px; height: auto; margin: 10px auto 0; }
+    .vplot .gitter { stroke: var(--c-line); stroke-width: 1; }
+    .vplot .achse { stroke: var(--c-text); stroke-width: 1.5; }
+    .vplot text { fill: var(--c-muted); font-size: 11px; font-family: inherit; }
+    .vplot .kurve { fill: none; stroke: var(--viz-1); stroke-width: 2.5; }
+    .vplot .ziel { stroke: var(--viz-3); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .vplot .punkt { fill: var(--viz-1); stroke: var(--c-surface); stroke-width: 2; }
+    .vplot .mess { fill: var(--viz-2); stroke: var(--c-surface); stroke-width: 2; }
+    .legende { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; font-size: .85rem; color: var(--c-muted); }
+    .legende i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  </style>
+</head>
+<body>
+<!-- Escape-Seite FT11 LB2 (Lernpfad 1.–11.12.2026, Stundenauftrag 148). Die Codes stammen aus der jeweils letzten Üben-Aufgabe der
+     Abschnitte 2.1–2.3 (Station 1 KARTON, 2 HALLE, 3 PAKET; Station 4 = 2.4 folgt in Runde 4). Geprüft per SHA-256: ganzer Code und je
+     Zeile ein Buchstabe (sha256('vw|<Station>|<Zeile ab 0>|<Buchstabe>')), damit ein falscher Code auf die Stelle im Info-Teil zeigt –
+     ein Hinweis, wo man nachliest, kein Tipp. Ausnahme von „kein Blattbezug“ wie beim Brunnen-Escape (Wochenpaket, Vikunja #85).
+     Endmontage: Kundenauftrag zum Falten (Mi 09.12.), V(x) = x(29,7 − 2x)(21 − 2x) bzw. x(16 − 2x)(10 − 2x); Code FERTIG.
+     Fortschritt in localStorage (nur Komfort). -->
+<div class="wrap">
+
+  <nav class="bar">
+    <a class="back" href="/m11/">← M11</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell/Dunkel umschalten">◐</button>
+  </nav>
+
+  <header class="hero">
+    <div class="kurs">M11 · Ganzrationale Funktionen</div>
+    <h1>Das <mark>Verpackungswerk</mark></h1>
+    <p>Jede Abteilung gibt einen Code frei – und mit jedem Code faltet sich die Schachtel ein Stück weiter.</p>
+  </header>
+
+  <p>Ein Tag im Verpackungswerk: In der Entwicklung entsteht die Schachtel, in der Halle wird geplant, der Versand bedient Kunden, das
+  Controlling rechnet nach. Jede Abteilung prüft Sie mit fünf oder sechs Fragen. Den Code finden Sie im Team: Der Buchstabe jeder
+  richtigen Antwort ist ein Teil davon.</p>
+
+  <section class="werk" aria-label="Fertigungsstraße">
+    <ol class="strasse" id="strasse">
+      <li data-st="1"><b>1</b>Entwicklung</li>
+      <li data-st="2"><b>2</b>Halle</li>
+      <li data-st="3"><b>3</b>Versand</li>
+      <li data-st="4"><b>4</b>Controlling</li>
+      <li data-st="5"><b>★</b>Endmontage</li>
+    </ol>
+    <div class="buehne schachtel" id="schachtel" data-stufe="0" role="img" aria-label="Karton, der sich mit jeder Station weiter zur Schachtel faltet">
+      <div class="kippe">
+        <div class="ecke e1"></div><div class="ecke e2"></div><div class="ecke e3"></div><div class="ecke e4"></div>
+        <div class="boden"></div>
+        <div class="wand oben"></div>
+        <div class="wand rechts"><span class="band b1"></span><span class="band b2"></span></div>
+        <div class="wand links"><span class="band b1"></span><span class="band b2"></span></div>
+        <div class="wand unten"></div>
+      </div>
+      <span class="marke stempel">GEPRÜFT ✓</span>
+      <span class="marke etikett">versandfertig</span>
+    </div>
+    <p class="werk-stand" id="stand" aria-live="polite">Ein flaches Stück Karton. Station 1 schneidet die Ecken aus.</p>
+  </section>
+
+  <section class="station" id="st1">
+    <div class="station-kopf"><h3>Station 1 · Entwicklung</h3><span class="schloss" data-schloss>offen</span></div>
+    <div class="station-inhalt">
+      <p>Grad, Koeffizienten, Globalverlauf, Symmetrie: Lösen Sie die sechs Code-Fragen zu Abschnitt 2.1 allein, vergleichen Sie im Team und geben Sie den Code ein.</p>
+      <div class="tuer"><input id="code1" aria-label="Code Station 1" autocomplete="off" maxlength="12" placeholder="Code"><button class="knopf" type="button" data-tuer="1">Maschine starten</button>
+        <div class="meldung" id="meldung1" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="station zu" id="st2">
+    <div class="station-kopf"><h3>Station 2 · Halle</h3><span class="schloss" data-schloss>🔒 erst Station 1</span></div>
+    <div class="station-inhalt">
+      <p>Passt der Lkw durchs Tor? Nullstellen mit Ausklammern und Substitution: fünf Code-Fragen zu Abschnitt 2.2.</p>
+      <div class="tuer"><input id="code2" aria-label="Code Station 2" autocomplete="off" maxlength="12" placeholder="Code"><button class="knopf" type="button" data-tuer="2">Maschine starten</button>
+        <div class="meldung" id="meldung2" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="station zu" id="st3">
+    <div class="station-kopf"><h3>Station 3 · Versand</h3><span class="schloss" data-schloss>🔒 erst Station 2</span></div>
+    <div class="station-inhalt">
+      <p>Ein Kunde will genau $144$ cm³. Raten, dividieren, lösen: fünf Code-Fragen zur Polynomdivision (Abschnitt 2.3).</p>
+      <div class="tuer"><input id="code3" aria-label="Code Station 3" autocomplete="off" maxlength="12" placeholder="Code"><button class="knopf" type="button" data-tuer="3">Maschine starten</button>
+        <div class="meldung" id="meldung3" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="station zu" id="st4">
+    <div class="station-kopf"><h3>Station 4 · Controlling</h3><span class="schloss" data-schloss>🔒 erst Station 3</span></div>
+    <div class="station-inhalt">
+      <p>Wann macht das Werk Gewinn? Diese Station öffnet, sobald Abschnitt 2.4 im Skript steht.</p>
+    </div>
+  </section>
+
+  <section class="station" id="finale">
+    <div class="station-kopf"><h3>★ Endmontage · Kundenauftrag</h3><span class="schloss" data-schloss>mit allen am 9. Dezember</span></div>
+    <div class="station-inhalt">
+      <p>Jetzt wird echt gefaltet. Ihr Team zieht einen Auftrag. Bestimmen Sie $x$ (aus dem Graphen von $V$ oder mit einer Wertetabelle),
+      schneiden Sie die Ecken aus, falten Sie die Schachtel und messen Sie nach. Die Qualitätskontrolle prüft Ihr $x$.</p>
+      <div class="auftraege" id="auftraege" role="group" aria-label="Kundenauftrag wählen"></div>
+      <div id="auftragDetail" hidden>
+        <div class="karte" id="karte"></div>
+        <div class="eingaben">
+          <label>Ihr <i>x</i> in cm<input id="xWert" inputmode="decimal" autocomplete="off"></label>
+          <button class="knopf" type="button" id="pruefen">Qualitätskontrolle</button>
+        </div>
+        <div class="meldung" id="meldungF" aria-live="polite"></div>
+        <details class="zusatz" id="messung">
+          <summary>Nachmessen: Länge, Breite, Höhe der gefalteten Schachtel</summary>
+          <div class="eingaben">
+            <label>Länge in cm<input id="mL" inputmode="decimal" autocomplete="off"></label>
+            <label>Breite in cm<input id="mB" inputmode="decimal" autocomplete="off"></label>
+            <label>Höhe in cm<input id="mH" inputmode="decimal" autocomplete="off"></label>
+            <button class="knopf leise" type="button" id="messen">Eintragen</button>
+          </div>
+          <div class="meldung" id="meldungM" aria-live="polite"></div>
+        </details>
+        <svg class="vplot" id="vplot" viewBox="0 0 560 300" role="img" aria-label="Graph der Volumenfunktion mit Ihrem Punkt"></svg>
+        <div class="legende"><span><i style="background:var(--viz-1)"></i>Ihr $x$ auf dem Graphen</span><span><i style="background:var(--viz-2)"></i>gemessen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="aha" id="aha" hidden>
+    <strong>Versandfertig!</strong> Aus einem flachen Blatt ist eine Schachtel geworden – und Sie haben unterwegs Grad, Globalverlauf,
+    Symmetrie, Nullstellen und die Polynomdivision gebraucht. Ganzrationale Funktionen stecken in echten Produkten.
+  </div>
+
+  <nav class="pager2" aria-label="Themen">
+    <a href="/m11/ueben-funktionen/"><span>← Voriges Thema</span>Üben: Funktionen</a>
+  </nav>
+  <footer class="fuss">
+    <span>Mathematik · FOS Technik</span>
+    <span><a href="/">Startseite</a> · <a href="/archiv/">Archiv</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
+  </footer>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  // Codes: ganzer Code und je Zeile ein Buchstabe (siehe Kommentar oben), Klartext nicht im Quelltext
+  var ST = {
+    1: { voll: '35c8d170b584b9424054becc996c429b915f43d30330b1af666e37c91cd7e8a1',
+         zeilen: ['2e5605772862a47b8d1b252f2b8ae7915ed4c121270372d76b9973547c624852', 'b16638cc75e418e908e9965202983b9a804cfb10100c3ffcdc28a447ddb2781d',
+                  'f04c6a13fcff9bd9ad3de7d9bd7692b2b52446ba70abfb9dba85aa69704511d2', 'a50c1005cbaf9fe0196e08dcb11ad83f3706c0c6b3eefcfa79fbb2aa81b06e23',
+                  'b43092fabb525b95cad0eeaada8bbd1dc1e85df779f798dd9a7eaa2ac7bf25bf', 'b34796c750dd4514b214890208e8a77cf6013ab7d24d266b0f0c7966c0ce715b'],
+         wo: ['Grad – Info A in 2.1', 'Leitkoeffizient aus der Produktform – Info A in 2.1', 'Schnittpunkt mit der $y$-Achse – Info A in 2.1',
+              'Globalverlauf – Info B in 2.1', 'Symmetrie – Info C in 2.1', 'Was ist ganzrational? – Info A in 2.1'],
+         ok: 'Die Stanze läuft: Die Ecken sind ausgeschnitten.' },
+    2: { voll: 'acc1ecb2536ff7f6f7623f511f035d3981994e2ccb21f05c6a6ab22e4fb25eeb',
+         zeilen: ['7fc0121c50b84ace967202d1362c6034014c42869fec2144d1fb5ca779ee1a84', '93c10898ecc170cc2f9be52519a5e0158e00773ff06b27acb2a552ead6a61b74',
+                  '02943ab11126e96a34414819eb25dc19de2662c62ec37fecec2c4d097799614c', 'ff3b9ec4b94f7d85119015864f179973ea38c8e4224ae79dcd9f8a27cc31e728',
+                  '11e284d560715c46bfe116995857548dea07590c55a05c7fb2219461d862d839'],
+         wo: ['Satz vom Nullprodukt – Info A in 2.2', '$x$ ausklammern – Info A in 2.2', 'Substitution $z = x^2$ – Info B in 2.2',
+              'Rücksubstitution – Info B in 2.2', 'Was passiert, wenn $z$ negativ ist? – Info B in 2.2'],
+         ok: 'Die Faltmaschine läuft: Die langen Seiten stehen.' },
+    3: { voll: 'f1f37bb2f67269caa13603b107251fc311fb5ba9d41e5b2a68c721f7816dd1e1',
+         zeilen: ['d8282a60a0aaaf8c384427a0f4d335dbd0985d608616f459d0af53d2e23fdfec', 'b1202adce222ca16e8161bf757c599a6a82f17eb72e976df358302e16525475b',
+                  'cde3140e172fc9a9dcd0273aeeb8ecc1b500143983c7bf63695e616bcb9c0f35', 'a816df6ec202f566203735be9a4027195d7ae347a5c194f93268486ea5fc4e59',
+                  '99f808c490463937a46b0661eb7459c1977312bf1aee3cb21692e1bf5df114b6'],
+         wo: ['Teiler des absoluten Glieds – Info A in 2.3', 'Linearfaktor bei negativer Nullstelle – Info B in 2.3', 'Polynomdivision – Info A in 2.3',
+              'alle Nullstellen angeben (Schritt 4) – Info A in 2.3', 'höchstens $n$ Nullstellen – Merke in 2.3'],
+         ok: 'Das Klebeband sitzt: Die Schachtel steht.' }
+  };
+  var STAND = ['Ein flaches Stück Karton. Station 1 schneidet die Ecken aus.', 'Ecken ausgeschnitten. Station 2 faltet die langen Seiten hoch.',
+    'Lange Seiten gefaltet. Station 3 faltet und klebt die kurzen Seiten.', 'Die Schachtel steht. Das Controlling (Station 4) prüft sie, sobald 2.4 da ist.',
+    'Geprüft. Fehlt nur noch ein echter Kundenauftrag.', 'Versandfertig!'];
+
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* egal */ } } };
+  var norm = function (s) { return String(s || '').toUpperCase().replace(/Ä/g, 'AE').replace(/Ö/g, 'OE').replace(/Ü/g, 'UE').replace(/[^A-Z]/g, ''); };
+  function sha(text) {
+    if (!(window.crypto && crypto.subtle)) return Promise.resolve(null);
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (b) {
+      return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); });
+  }
+  function tex(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false }); }
+
+  // Stand der Fertigungsstraße
+  function geloest(n) { return store.get('m11-verpackung-' + n) === '1'; }
+  function zeigeStand() {
+    var n = 0; while (n < 4 && geloest(n + 1)) n++;
+    var stufe = geloest('finale') ? 5 : n;
+    document.getElementById('schachtel').dataset.stufe = stufe;
+    document.getElementById('stand').textContent = STAND[stufe];
+    document.querySelectorAll('#strasse li').forEach(function (li) {
+      var s = +li.dataset.st, fertig = s === 5 ? geloest('finale') : geloest(s);
+      li.classList.toggle('fertig', fertig);
+      li.classList.toggle('jetzt', !fertig && s === n + 1 && s < 4);
+    });
+    for (var s = 1; s <= 4; s++) {
+      var sec = document.getElementById('st' + s), offen = s === 1 || geloest(s - 1);
+      sec.classList.toggle('zu', !offen);
+      sec.classList.toggle('geloest', geloest(s));
+      sec.querySelector('[data-schloss]').textContent = geloest(s) ? '✓ gelöst' : offen ? (s === 4 ? 'kommt mit 2.4' : 'offen') : '🔒 erst Station ' + (s - 1);
+    }
+    if (stufe === 5) zeigeAha();
+  }
+  function zeigeAha() {
+    var a = document.getElementById('aha'); if (!a.hidden) return;
+    a.hidden = false; requestAnimationFrame(function () { a.classList.add('sichtbar'); });
+  }
+
+  document.querySelectorAll('[data-tuer]').forEach(function (btn) {
+    btn.addEventListener('click', function () { pruefeCode(+btn.dataset.tuer); });
+  });
+  [1, 2, 3].forEach(function (nr) {
+    document.getElementById('code' + nr).addEventListener('keydown', function (e) { if (e.key === 'Enter') pruefeCode(nr); });
+  });
+  function pruefeCode(nr) {
+    var m = document.getElementById('meldung' + nr), code = norm(document.getElementById('code' + nr).value), st = ST[nr];
+    if (!code) { m.className = 'meldung nein'; m.textContent = 'Bitte zuerst den Code eingeben.'; return; }
+    sha(code).then(function (h) {
+      if (h === null) { m.className = 'meldung nein'; m.textContent = 'Dieser Browser kann den Code nicht prüfen – zeigen Sie ihn der Lehrkraft.'; return; }
+      if (h === st.voll) {
+        m.className = 'meldung ok'; m.textContent = st.ok;
+        store.set('m11-verpackung-' + nr, '1'); zeigeStand();
+        document.querySelector('.werk').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (code.length !== st.zeilen.length) {
+        m.className = 'meldung nein'; m.textContent = 'Der Code hat ' + st.zeilen.length + ' Buchstaben – eine Zeile fehlt oder ist doppelt.'; return;
+      }
+      Promise.all(code.split('').map(function (L, i) { return sha('vw|' + nr + '|' + i + '|' + L); })).then(function (hs) {
+        var i = hs.findIndex(function (x, k) { return x !== st.zeilen[k]; });
+        m.className = 'meldung nein';
+        m.innerHTML = 'Die Maschine stoppt bei Frage ' + (i + 1) + '.<span class="wo">Lesen Sie dort nach: ' + st.wo[i] + '. Rechnen Sie die Frage im Team noch einmal.</span>';
+        tex(m);
+      });
+    });
+  }
+
+  // Endmontage: Kundenaufträge. V in cm³, x in cm.
+  var A4 = function (x) { return x * (29.7 - 2 * x) * (21 - 2 * x); };
+  var KL = function (x) { return x * (16 - 2 * x) * (10 - 2 * x); };
+  var AUF = [
+    { id: 'A', titel: 'Mindestens 1000 cm³', text: 'Ein Kunde braucht mindestens $1000$ cm³ – aber die Schachtel soll so flach wie möglich sein.',
+      blatt: 'DIN-A4-Blatt ($29{,}7$ cm × $21$ cm)', V: A4, max: 10.5, ymax: 1200, ziel: 1000,
+      pruef: function (x, v) { return v < 990 ? 'Zu wenig: nur etwa ' + r(v) + ' cm³.' : x > 2.75 ? 'Das Volumen reicht – aber es geht noch flacher.' : true; } },
+    { id: 'B', titel: 'So viel wie möglich', text: 'Ein Kunde will das größte Volumen, das aus einem DIN-A4-Blatt möglich ist.',
+      blatt: 'DIN-A4-Blatt ($29{,}7$ cm × $21$ cm)', V: A4, max: 10.5, ymax: 1200, ziel: null,
+      pruef: function (x, v) { return v >= 1115 ? true : 'Etwa ' + r(v) + ' cm³ – da geht noch mehr. Schauen Sie, wo der Graph am höchsten ist.'; } },
+    { id: 'C', titel: 'Genau 144 cm³', text: 'Ein Kunde will genau $144$ cm³ – aus einem Stück Karton $16$ cm × $10$ cm.',
+      blatt: 'Stück $16$ cm × $10$ cm (aus dem DIN-A4-Blatt zuschneiden)', V: KL, max: 5, ymax: 180, ziel: 144,
+      pruef: function (x, v) { return Math.abs(x - 2) <= 0.05 ? true : 'Etwa ' + r(v) + ' cm³ – nicht genau 144.'; } },
+    { id: 'D', titel: 'Genau 800 cm³, hoch', text: 'Ein Kunde will genau $800$ cm³ – und die Schachtel soll so hoch wie möglich sein.',
+      blatt: 'DIN-A4-Blatt ($29{,}7$ cm × $21$ cm)', V: A4, max: 10.5, ymax: 1200, ziel: 800,
+      pruef: function (x, v) { return Math.abs(v - 800) > 25 ? 'Etwa ' + r(v) + ' cm³ – nicht $800$.' : x < 5 ? 'Genau 800 – aber es gibt eine höhere Schachtel mit demselben Volumen.' : true; } }
+  ];
+  function r(v) { return String(Math.round(v)); }
+  function zahl(s) { var v = parseFloat(String(s).replace(',', '.')); return isFinite(v) ? v : null; }
+  var wahl = null, messpunkt = null, xPunkt = null;
+  var box = document.getElementById('auftraege');
+  box.innerHTML = AUF.map(function (a) { return '<button type="button" class="auftrag" data-id="' + a.id + '"><b>Auftrag ' + a.id + '</b>' + a.titel + '</button>'; }).join('');
+  box.querySelectorAll('.auftrag').forEach(function (b) {
+    b.addEventListener('click', function () {
+      box.querySelectorAll('.auftrag').forEach(function (x) { x.classList.toggle('gewaehlt', x === b); });
+      wahl = AUF.find(function (a) { return a.id === b.dataset.id; }); messpunkt = null; xPunkt = null;
+      var k = document.getElementById('karte');
+      k.innerHTML = '<strong>Auftrag ' + wahl.id + ': ' + wahl.titel + '</strong>' + wahl.text + '<br>Material: ' + wahl.blatt + '. Ecken: Quadrate mit der Seite $x$.';
+      tex(k);
+      document.getElementById('auftragDetail').hidden = false;
+      document.getElementById('meldungF').textContent = ''; document.getElementById('meldungM').textContent = '';
+      zeichne();
+    });
+  });
+  document.getElementById('pruefen').addEventListener('click', function () {
+    var m = document.getElementById('meldungF'), x = zahl(document.getElementById('xWert').value);
+    if (!wahl) return;
+    if (x === null || x <= 0 || x >= wahl.max) { m.className = 'meldung nein'; m.textContent = 'Für $x$ sind nur Werte zwischen 0 und ' + String(wahl.max).replace('.', ',') + ' cm möglich.'; tex(m); return; }
+    var v = wahl.V(x), erg = wahl.pruef(x, v); xPunkt = x; zeichne();
+    if (erg === true) {
+      m.className = 'meldung ok';
+      m.innerHTML = 'Auftrag erfüllt: $V \\approx ' + r(v) + '$ cm³. Falten Sie die Schachtel und messen Sie nach. Code für die Endmontage: FERTIG';
+      store.set('m11-verpackung-finale', '1'); zeigeStand();
+    } else { m.className = 'meldung nein'; m.innerHTML = erg; }
+    tex(m);
+  });
+  document.getElementById('messen').addEventListener('click', function () {
+    var m = document.getElementById('meldungM'), L = zahl(document.getElementById('mL').value), B = zahl(document.getElementById('mB').value), H = zahl(document.getElementById('mH').value);
+    if (!wahl || L === null || B === null || H === null || L <= 0 || B <= 0 || H <= 0) { m.className = 'meldung nein'; m.textContent = 'Bitte alle drei Maße in cm eingeben.'; return; }
+    var vm = L * B * H, vt = wahl.V(H), abw = Math.round(100 * (vm - vt) / vt);
+    messpunkt = { x: H, v: vm }; zeichne();
+    m.className = 'meldung ok';
+    m.textContent = 'Gemessen: ' + r(vm) + ' cm³, berechnet für x = ' + String(H).replace('.', ',') + ' cm: ' + r(vt) + ' cm³ (' + (abw >= 0 ? '+' : '') + abw + ' %).';
+  });
+
+  // Graph der Volumenfunktion als SVG
+  function zeichne() {
+    var svg = document.getElementById('vplot'); if (!wahl) return;
+    var L = 52, R = 540, O = 16, U = 262, xm = wahl.max, ym = wahl.ymax;
+    var X = function (x) { return L + (R - L) * x / xm; }, Y = function (v) { return U - (U - O) * v / ym; };
+    var s = '', dx = xm > 6 ? 1 : 0.5, dy = ym > 500 ? 200 : 20;
+    for (var gx = 0; gx <= xm + 1e-9; gx += dx) s += '<line class="gitter" x1="' + X(gx) + '" y1="' + O + '" x2="' + X(gx) + '" y2="' + U + '"/><text x="' + X(gx) + '" y="' + (U + 16) + '" text-anchor="middle">' + String(gx).replace('.', ',') + '</text>';
+    for (var gy = 0; gy <= ym + 1e-9; gy += dy) s += '<line class="gitter" x1="' + L + '" y1="' + Y(gy) + '" x2="' + R + '" y2="' + Y(gy) + '"/><text x="' + (L - 6) + '" y="' + (Y(gy) + 4) + '" text-anchor="end">' + String(gy) + '</text>';
+    s += '<line class="achse" x1="' + L + '" y1="' + U + '" x2="' + R + '" y2="' + U + '"/><line class="achse" x1="' + L + '" y1="' + U + '" x2="' + L + '" y2="' + O + '"/>';
+    s += '<text x="' + R + '" y="' + (U - 6) + '" text-anchor="end">x in cm</text><text x="' + (L + 6) + '" y="' + (O + 10) + '">V in cm³</text>';
+    if (wahl.ziel) s += '<line class="ziel" x1="' + L + '" y1="' + Y(wahl.ziel) + '" x2="' + R + '" y2="' + Y(wahl.ziel) + '"/>';
+    var d = '';
+    for (var i = 0; i <= 200; i++) { var x = xm * i / 200, v = Math.max(0, wahl.V(x)); d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(v).toFixed(1); }
+    s += '<path class="kurve" d="' + d + '"/>';
+    if (xPunkt !== null) s += '<circle class="punkt" r="7" cx="' + X(xPunkt) + '" cy="' + Y(Math.min(ym, wahl.V(xPunkt))) + '"/>';
+    if (messpunkt && messpunkt.x < xm) s += '<circle class="mess" r="7" cx="' + X(messpunkt.x) + '" cy="' + Y(Math.min(ym, messpunkt.v)) + '"/>';
+    svg.innerHTML = s;
+  }
+
+  zeigeStand();
+  tex(document.querySelector('.wrap'));
+});
+</script>
+</body>
+</html>
