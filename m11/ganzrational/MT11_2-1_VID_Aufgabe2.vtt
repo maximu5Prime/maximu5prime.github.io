@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.800 --> 00:10.485
+Aufgabe zwei: Erst bauen wir einen Term aus seinen Koeffizienten, dann lesen wir den Grad aus der Produktform ab.
+
+00:11.833 --> 00:13.690
+Zuerst die Aufgabe lesen.
+
+00:14.033 --> 00:18.372
+In a sind die Koeffizienten gegeben, gesucht ist der Term.
+
+00:18.700 --> 00:23.735
+In b ist wichtig: ohne auszumultiplizieren. Du liest alles direkt an den Faktoren ab.
+
+00:25.866 --> 00:35.104
+Teil a: a vier gehört zu x⁴, a drei zu x³ und so weiter. a null ist die Zahl ohne x.
+
+00:35.433 --> 00:42.577
+Null mal x³ fällt weg, eins mal x ist einfach x. Also zwei x⁴ minus drei x² plus x minus fünf.
+
+00:44.500 --> 00:49.117
+Teil b: Du musst nicht ausmultiplizieren. Drei Regeln reichen.
+
+00:49.466 --> 01:00.987
+g ist minus zwei x mal x minus eins zum Quadrat mal x plus drei. Hochzahlen: eins plus zwei plus eins ist vier.
+
+01:01.933 --> 01:10.226
+Die Zahlen vor den x: minus zwei mal eins mal eins ergibt minus zwei. Und g von null ist null, weil vorne ein x steht.
+
+01:11.166 --> 01:15.178
+h ist zwei x minus eins hoch drei. Grad drei. Vorsicht beim Leitkoeffizienten!
+
+01:16.100 --> 01:23.828
+Die zwei wird auch hoch drei genommen: zwei hoch drei ist acht, nicht zwei. Und h von null ist minus eins hoch drei, also minus eins.
+
+01:24.766 --> 01:27.629
+k ist 0,5 mal x² plus vier mal drei minus x. Grad zwei plus eins, also drei.
+
+01:28.566 --> 01:39.244
+Vor dem x in drei minus x steht minus eins. 0,5 mal eins mal minus eins ist minus 0,5. k von null ist 0,5 mal vier mal drei, also sechs.

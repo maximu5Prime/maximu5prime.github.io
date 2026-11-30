@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00.800 --> 00:08.236
+Aufgabe vier: Globalverlauf in Limesschreibweise, dann eine Skizze.
+
+00:09.566 --> 00:11.424
+Zuerst die Aufgabe lesen.
+
+00:11.766 --> 00:17.341
+Gesucht ist der Globalverlauf: wohin geht f ganz links und ganz rechts?
+
+00:17.666 --> 00:24.962
+Und zwar in Limesschreibweise. Dafür brauchst du nur zwei Dinge: den Grad und das Vorzeichen des Leitkoeffizienten.
+
+00:28.100 --> 00:40.991
+f eins: höchste Potenz zwei x⁴. Grad vier ist gerade, zwei ist positiv. Beide Enden oben.
+
+00:41.333 --> 00:50.171
+f zwei: minus x³. Grad drei ist ungerade, minus eins ist negativ. Links oben, rechts unten.
+
+00:50.500 --> 01:01.237
+f drei: Vorsicht, der höchste Summand ist minus null Komma fünf x hoch sechs, nicht x⁵. Grad gerade, negativ: beide Enden unten.
+
+01:01.566 --> 01:21.359
+f vier steht als Produkt da. Grade addieren: zwei plus eins ist drei. Zahlen vor x multiplizieren: eins mal minus eins ist minus eins.
+
+01:21.700 --> 01:32.622
+In der Tabelle steht links der Limes für x gegen minus unendlich, rechts für x gegen plus unendlich. Ins Heft schreibst du beide ganz aus.
+
+01:34.766 --> 01:36.116
+Teil b: wieder erst lesen.
+
+01:36.466 --> 01:44.538
+Gegeben sind drei Eigenschaften. Grad drei ist ungerade: Die Enden sind gegenläufig.
+
+01:44.866 --> 01:49.927
+Leitkoeffizient negativ: rechts geht es nach unten.
+
+01:50.266 --> 01:56.204
+Absolutes Glied zwei: Der Graph schneidet die y-Achse bei zwei.
+
+01:56.533 --> 02:01.469
+Gesucht: eine Skizze, nicht der genaue Graph. Jeder Graph mit diesen Eigenschaften ist richtig.
+
+02:03.600 --> 02:09.959
+Zuerst die Enden: Grad ungerade, Leitkoeffizient negativ, also links oben und rechts unten.
+
+02:10.300 --> 02:13.810
+Die Pfeile zeigen, wohin der Graph ganz außen läuft.
+
+02:14.133 --> 02:17.092
+Dann der Punkt auf der y-Achse: null und zwei.
+
+02:17.433 --> 02:23.926
+Jetzt verbindest du: von links oben durch den Punkt nach rechts unten. Wellen dazwischen sind erlaubt.
+
+02:24.266 --> 02:34.016
+Und der Globalverlauf: Für x gegen minus unendlich geht f gegen plus unendlich, für x gegen plus unendlich gegen minus unendlich.
+
+02:36.333 --> 02:44.988
+Merke: Der Grad sagt, ob die Enden gleich oder gegenläufig sind. Der Leitkoeffizient sagt, wohin rechts das Ende zeigt.

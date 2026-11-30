@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.800 --> 00:10.004
+Aufgabe eins: Ist der Term ganzrational? Und wenn ja: Grad, Leitkoeffizient, absolutes Glied.
+
+00:11.333 --> 00:13.190
+Zuerst die Aufgabe lesen.
+
+00:13.533 --> 00:24.202
+Erst entscheiden: ganzrational, ja oder nein. Nur wenn ja: Grad, Leitkoeffizient und absolutes Glied.
+
+00:26.333 --> 00:35.628
+Ganzrational heißt: Es kommen nur Potenzen von x mit natürlichen Hochzahlen vor, null, eins, zwei und so weiter, mit Zahlen davor.
+
+00:35.966 --> 00:47.335
+Drei x⁴ minus x plus zwei: Hochzahlen vier, eins und null. Ganzrational. Grad vier, Leitkoeffizient drei, absolutes Glied zwei.
+
+00:48.266 --> 00:58.203
+Zwei Wurzel x plus eins: Wurzel x ist x hoch 0,5. Das ist keine natürliche Hochzahl. Also nicht ganzrational.
+
+00:59.133 --> 01:10.994
+x² mal x minus fünf: Ausmultipliziert ist das x³ minus fünf x². Grad drei, Leitkoeffizient eins, absolutes Glied null.
+
+01:11.933 --> 01:22.282
+Vier durch x²: Das ist vier mal x hoch minus zwei. Negative Hochzahl, also nicht ganzrational.
+
+01:23.200 --> 01:36.205
+Minus x hoch fünf plus Wurzel zwei mal x: Wurzel zwei ist nur eine Zahl vor dem x. Das ist erlaubt. Grad fünf, Leitkoeffizient minus eins, absolutes Glied null.
+
+01:37.133 --> 01:48.752
+Und sieben: Das ist sieben mal x hoch null. Ganzrational vom Grad null. Leitkoeffizient und absolutes Glied sind beide sieben.

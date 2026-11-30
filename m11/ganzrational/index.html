@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de" data-fach="mathematik">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganzrationale Funktionen · M11</title>
+  <meta name="description" content="Ganzrationale Funktionen: Begriffe, Grad aus der Produktform, Globalverlauf skizzieren, Symmetrie prüfen – vier Videos mit Fragen.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/static/v2/base.css">
+  <link rel="stylesheet" href="/static/v2/farben.css">
+  <link rel="stylesheet" href="/static/v2/video-quiz.css">
+  <link rel="stylesheet" href="/static/katex/katex.min.css">
+  <script defer src="/static/katex/katex.min.js"></script>
+  <script defer src="/static/katex/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+  <script defer src="/static/v2/aha-lib.js"></script>
+  <script defer src="/static/v2/video-quiz.js"></script>
+</head>
+<body>
+<!-- Video-Seite (29.11.2026), FT11 LB2 2.1. QR im Skript 2.1: Aufgabe 1 (ohne Marke = #aufgabe1), Aufgabe 2 #aufgabe2, Aufgabe 4 #aufgabe4, Aufgabe 6 #aufgabe6. Quelle 04_Kurse/…/01_Ganzrationale_Funktionen/video/ — nach Neubau mp4 + vtt + jpg hierher kopieren. Musterlösungen zu Skript-Aufgaben: Ausnahme wie beim Wochenpaket LB1 (Konzept LB2, Vikunja #85). -->
+<div class="wrap">
+
+  <nav class="bar">
+    <a class="back" href="/m11/">← M11</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell/Dunkel umschalten">◐</button>
+  </nav>
+
+  <header class="hero">
+    <div class="kurs">M11 · Ganzrationale Funktionen</div>
+    <h1><mark>Ganzrationale</mark> Funktionen</h1>
+    <p>Grad, Leitkoeffizient, Globalverlauf und Symmetrie – Schritt für Schritt.</p>
+  </header>
+
+  <h2 class="etappe"><span>1</span>Anschauen und mitdenken</h2>
+  <div id="vq"></div>
+
+  <details class="warum flach">
+    <summary class="etappe"><span>2</span>Warum?</summary>
+    <div class="warum-inhalt">
+      <div class="schritt"><span>•</span><div>Ganzrational heißt: nur Potenzen $x^0, x^1, x^2, \ldots$ mit Zahlen davor. $\sqrt{x}$ oder $\frac{1}{x}$ gehören nicht dazu.</div></div>
+      <div class="schritt"><span>•</span><div>Aus der Produktform: Hochzahlen addieren ergibt den Grad, die Zahlen vor den $x$ malnehmen den Leitkoeffizienten, $f(0)$ das absolute Glied.</div></div>
+      <div class="schritt"><span>•</span><div>Der Grad sagt, ob die Enden gleich (gerade) oder gegenläufig (ungerade) sind; der Leitkoeffizient, wohin das rechte Ende zeigt.</div></div>
+      <div class="schritt"><span>•</span><div>Symmetrie hängt an allen Hochzahlen: nur gerade → $y$-Achse, nur ungerade → Ursprung. Die Zahl ohne $x$ zählt als $x^0$.</div></div>
+    </div>
+  </details>
+  <a class="zum-ueben" href="/m11/verpackung/"><span>Escape: Das Verpackungswerk<small>Station 1 – Entwicklung</small></span><span>→</span></a>
+  <nav class="pager2" aria-label="Themen">
+    <a href="/m11/verpackung/"><span>← Voriges Thema</span>Escape: Das Verpackungswerk</a>
+    <a class="next" href="/m11/hallentor/"><span>Nächstes Thema →</span>Nullstellen: Ausklammern, Substitution</a>
+  </nav>
+  <footer class="fuss">
+    <span>Mathematik · FOS Technik</span>
+    <span><a href="/">Startseite</a> · <a href="/archiv/">Archiv</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
+  </footer>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var V = function (n) { return { src: 'MT11_2-1_VID_' + n + '.mp4', vtt: 'MT11_2-1_VID_' + n + '.vtt', poster: 'MT11_2-1_VID_' + n + '.jpg' }; };
+  VideoQuiz.mount('vq', { videos: [
+    Object.assign({ id: 'aufgabe1', titel: 'Aufgabe 1', stopps: [
+      { vor: 'Zwei Wurzel x plus eins', typ: 'wahl', frage: 'Ist $f(x) = 2\\sqrt{x} + 1$ ganzrational?', optionen: ['nein', 'ja, Grad $1$', 'ja, Grad $0{,}5$'], richtig: 0, zurueck: 'Drei x⁴', erklaerung: '$\\sqrt{x} = x^{0{,}5}$ – die Hochzahl ist keine natürliche Zahl.' },
+      { vor: 'Minus x hoch fünf', typ: 'wahl', frage: 'Ist $f(x) = -x^5 + \\sqrt{2}\\,x$ ganzrational?', optionen: ['ja – $\\sqrt{2}$ ist nur eine Zahl', 'nein – wegen der Wurzel'], richtig: 0, zurueck: 'Vier durch x²', erklaerung: 'Die Wurzel steht vor dem $x$ als Koeffizient. Die Hochzahlen $5$ und $1$ sind natürliche Zahlen.' }
+    ] }, V('Aufgabe1')),
+    Object.assign({ id: 'aufgabe2', titel: 'Aufgabe 2', stopps: [
+      { vor: 'Die zwei wird auch hoch drei', typ: 'wahl', frage: 'Welchen Leitkoeffizienten hat $h(x) = (2x - 1)^3$?', optionen: ['$8$', '$2$', '$6$'], richtig: 0, zurueck: 'h ist zwei x minus eins', erklaerung: '$(2x)^3 = 8x^3$ – die $2$ wird mit hoch drei genommen.' }
+    ] }, V('Aufgabe2')),
+    Object.assign({ id: 'aufgabe4', titel: 'Aufgabe 4', stopps: [
+      { vor: 'f drei: Vorsicht', typ: 'wahl', frage: 'Welcher Summand bestimmt den Globalverlauf von $-0{,}5x^6 + x^5$?', optionen: ['$-0{,}5x^6$', '$x^5$', 'beide zusammen'], richtig: 0, zurueck: 'f zwei: minus', erklaerung: 'Es zählt die höchste Hochzahl, hier $6$ – egal, ob der Summand vorne steht.' },
+      { vor: 'f vier steht als Produkt', typ: 'wahl', frage: 'Welchen Grad hat $(x - 1)^2\\,(3 - x)$?', optionen: ['$3$', '$2$', '$4$'], richtig: 0, zurueck: 'f drei: Vorsicht', erklaerung: 'Grade der Faktoren addieren: $2 + 1 = 3$.' },
+      { vor: 'Zuerst die Enden: Grad ungerade', typ: 'wahl', frage: 'Grad $3$, Leitkoeffizient negativ: Wohin zeigen die Enden?', optionen: ['links oben, rechts unten', 'links unten, rechts oben', 'beide nach oben'], richtig: 0, zurueck: 'Teil b: wieder erst lesen', erklaerung: 'Ungerade: gegenläufig. Negativ: rechts nach unten.' }
+    ] }, V('Aufgabe4')),
+    Object.assign({ id: 'aufgabe6', titel: 'Aufgabe 6', stopps: [
+      { vor: 'Nachrechnen: g von minus eins', typ: 'zahl', frage: 'Rechnen Sie selbst: $g(-1) = (-1)^4 + (-1)^3 = \\ldots$', richtig: 0, toleranz: 0, zurueck: 'Wir spiegeln', erklaerung: '$1 - 1 = 0$, aber $g(1) = 2$.' },
+      { vor: 'Die plus fünf gehört', typ: 'wahl', frage: 'Zu welcher Hochzahl gehört die $5$ in $x^3 - 2x + 5$?', optionen: ['$x^0$ – gerade', '$x^1$ – ungerade', 'zu keiner'], richtig: 0, zurueck: 'Nachrechnen: f von minus eins', erklaerung: '$5 = 5x^0$, und $0$ ist gerade. Deshalb sind die Hochzahlen gemischt.' },
+      { vor: 'Eine gerade Hochzahl schluckt', typ: 'wahl', frage: 'Was ergibt $(-x)^4$?', optionen: ['$x^4$', '$-x^4$', '$-4x$'], richtig: 0, zurueck: 'Setze minus x', erklaerung: 'Vier Minuszeichen multipliziert ergeben Plus: $(-x)^4 = x^4$.' }
+    ] }, V('Aufgabe6'))
+  ] });
+});
+</script>
+</body>
+</html>

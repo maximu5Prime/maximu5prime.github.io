@@ -62,7 +62,16 @@
     @media (prefers-reduced-motion: reduce) { .kippe > div, .marke { transition: none; } }
     .werk-stand { text-align: center; color: var(--c-muted); margin: 6px 0 0; }
 
-    .station { background: var(--c-surface); border-radius: var(--radius); padding: 18px; margin: 8px 0 22px; box-shadow: var(--shadow); }
+    .fragenblock { margin: 12px 0 4px; }
+    .fragenblock .leise { opacity: .75; font-size: .92em; }
+    .fragenblock .frage { border: 0; padding: 10px 0 6px; margin: 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+    .fragenblock .frage legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+    .fragenblock .wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fragenblock .wahl label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+    .fragenblock .wahl input { margin: 0; }
+    .fragenblock .wahl b { min-width: 1.1em; }
+    .station { var(--c-surface); border-radius: var(--radius); padding: 18px; margin: 8px 0 22px; box-shadow: var(--shadow); }
     .station.zu { opacity: .55; }
     .station.zu .station-inhalt { display: none; }
     .station-kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -104,7 +113,7 @@
 <!-- Escape-Seite FT11 LB2 (Lernpfad 1.–11.12.2026, Stundenauftrag 148). Die Codes stammen aus der jeweils letzten Üben-Aufgabe der
      Abschnitte 2.1–2.3 (Station 1 KARTON, 2 HALLE, 3 PAKET; Station 4 = 2.4 folgt in Runde 4). Geprüft per SHA-256: ganzer Code und je
      Zeile ein Buchstabe (sha256('vw|<Station>|<Zeile ab 0>|<Buchstabe>')), damit ein falscher Code auf die Stelle im Info-Teil zeigt –
-     ein Hinweis, wo man nachliest, kein Tipp. Ausnahme von „kein Blattbezug“ wie beim Brunnen-Escape (Wochenpaket, Vikunja #85).
+     eine kurze Erinnerung an die Regel (Seite ohne Skript nutzbar, Lehrkraft 30.11.2026). Ausnahme von „kein Blattbezug“ wie beim Brunnen-Escape (Wochenpaket, Vikunja #85).
      Endmontage: Kundenauftrag zum Falten (Mi 09.12.), V(x) = x(29,7 − 2x)(21 − 2x) bzw. x(16 − 2x)(10 − 2x); Code FERTIG.
      Fortschritt in localStorage (nur Komfort). -->
 <div class="wrap">
@@ -150,7 +159,8 @@
   <section class="station" id="st1">
     <div class="station-kopf"><h3>Station 1 · Entwicklung</h3><span class="schloss" data-schloss>offen</span></div>
     <div class="station-inhalt">
-      <p>Grad, Koeffizienten, Globalverlauf, Symmetrie: Lösen Sie die sechs Code-Fragen zu Abschnitt 2.1 allein, vergleichen Sie im Team und geben Sie den Code ein.</p>
+      <p>Grad, Koeffizienten, Globalverlauf, Symmetrie: sechs Fragen. Jede richtige Antwort liefert einen Buchstaben des Codes.</p>
+      <div class="fragenblock" data-fragen="1"><div class="fragen"></div></div>
       <div class="tuer"><input id="code1" aria-label="Code Station 1" autocomplete="off" maxlength="12" placeholder="Code"><button class="knopf" type="button" data-tuer="1">Maschine starten</button>
         <div class="meldung" id="meldung1" aria-live="polite"></div></div>
     </div>
@@ -159,7 +169,8 @@
   <section class="station zu" id="st2">
     <div class="station-kopf"><h3>Station 2 · Halle</h3><span class="schloss" data-schloss>🔒 erst Station 1</span></div>
     <div class="station-inhalt">
-      <p>Passt der Lkw durchs Tor? Nullstellen mit Ausklammern und Substitution: fünf Code-Fragen zu Abschnitt 2.2.</p>
+      <p>Passt der Lkw durchs Tor? Nullstellen mit Ausklammern und Substitution: fünf Fragen.</p>
+      <div class="fragenblock" data-fragen="2"><div class="fragen"></div></div>
       <div class="tuer"><input id="code2" aria-label="Code Station 2" autocomplete="off" maxlength="12" placeholder="Code"><button class="knopf" type="button" data-tuer="2">Maschine starten</button>
         <div class="meldung" id="meldung2" aria-live="polite"></div></div>
     </div>
@@ -168,7 +179,8 @@
   <section class="station zu" id="st3">
     <div class="station-kopf"><h3>Station 3 · Versand</h3><span class="schloss" data-schloss>🔒 erst Station 2</span></div>
     <div class="station-inhalt">
-      <p>Ein Kunde will genau $144$ cm³. Raten, dividieren, lösen: fünf Code-Fragen zur Polynomdivision (Abschnitt 2.3).</p>
+      <p>Ein Kunde will genau $144$ cm³. Raten, dividieren, lösen: fünf Fragen zur Polynomdivision.</p>
+      <div class="fragenblock" data-fragen="3"><div class="fragen"></div></div>
       <div class="tuer"><input id="code3" aria-label="Code Station 3" autocomplete="off" maxlength="12" placeholder="Code"><button class="knopf" type="button" data-tuer="3">Maschine starten</button>
         <div class="meldung" id="meldung3" aria-live="polite"></div></div>
     </div>
@@ -177,7 +189,7 @@
   <section class="station zu" id="st4">
     <div class="station-kopf"><h3>Station 4 · Controlling</h3><span class="schloss" data-schloss>🔒 erst Station 3</span></div>
     <div class="station-inhalt">
-      <p>Wann macht das Werk Gewinn? Diese Station öffnet, sobald Abschnitt 2.4 im Skript steht.</p>
+      <p>Wann macht das Werk Gewinn? Diese Station öffnet in Kürze.</p>
     </div>
   </section>
 
@@ -217,6 +229,7 @@
 
   <nav class="pager2" aria-label="Themen">
     <a href="/m11/ueben-funktionen/"><span>← Voriges Thema</span>Üben: Funktionen</a>
+    <a class="next" href="/m11/ganzrational/"><span>Nächstes Thema →</span>Ganzrationale Funktionen</a>
   </nav>
   <footer class="fuss">
     <span>Mathematik · FOS Technik</span>
@@ -231,24 +244,74 @@ window.addEventListener('DOMContentLoaded', function () {
          zeilen: ['2e5605772862a47b8d1b252f2b8ae7915ed4c121270372d76b9973547c624852', 'b16638cc75e418e908e9965202983b9a804cfb10100c3ffcdc28a447ddb2781d',
                   'f04c6a13fcff9bd9ad3de7d9bd7692b2b52446ba70abfb9dba85aa69704511d2', 'a50c1005cbaf9fe0196e08dcb11ad83f3706c0c6b3eefcfa79fbb2aa81b06e23',
                   'b43092fabb525b95cad0eeaada8bbd1dc1e85df779f798dd9a7eaa2ac7bf25bf', 'b34796c750dd4514b214890208e8a77cf6013ab7d24d266b0f0c7966c0ce715b'],
-         wo: ['Grad – Info A in 2.1', 'Leitkoeffizient aus der Produktform – Info A in 2.1', 'Schnittpunkt mit der $y$-Achse – Info A in 2.1',
-              'Globalverlauf – Info B in 2.1', 'Symmetrie – Info C in 2.1', 'Was ist ganzrational? – Info A in 2.1'],
+         wo: ['Der Grad ist die höchste Hochzahl von $x$ – egal, an welcher Stelle der Summand steht.',
+              'Produktform: Die Zahlen vor dem höchsten $x$ der Faktoren werden multipliziert, ein Faktor im Quadrat zählt zweimal.',
+              'Der Schnittpunkt mit der $y$-Achse ist $f(0)$: Setzen Sie $0$ ein.',
+              'Nur der Summand mit der höchsten Potenz zählt: Grad gerade oder ungerade, Vorzeichen davor positiv oder negativ.',
+              'Nur gerade Hochzahlen: symmetrisch zur $y$-Achse. Nur ungerade: zum Ursprung. Eine Zahl ohne $x$ zählt als $x^0$.',
+              'Ganzrational heißt: nur Potenzen von $x$ mit Hochzahlen $0, 1, 2, \\dots$ – kein $x$ unter einer Wurzel oder im Nenner.'],
          ok: 'Die Stanze läuft: Die Ecken sind ausgeschnitten.' },
     2: { voll: 'acc1ecb2536ff7f6f7623f511f035d3981994e2ccb21f05c6a6ab22e4fb25eeb',
          zeilen: ['7fc0121c50b84ace967202d1362c6034014c42869fec2144d1fb5ca779ee1a84', '93c10898ecc170cc2f9be52519a5e0158e00773ff06b27acb2a552ead6a61b74',
                   '02943ab11126e96a34414819eb25dc19de2662c62ec37fecec2c4d097799614c', 'ff3b9ec4b94f7d85119015864f179973ea38c8e4224ae79dcd9f8a27cc31e728',
                   '11e284d560715c46bfe116995857548dea07590c55a05c7fb2219461d862d839'],
-         wo: ['Satz vom Nullprodukt – Info A in 2.2', '$x$ ausklammern – Info A in 2.2', 'Substitution $z = x^2$ – Info B in 2.2',
-              'Rücksubstitution – Info B in 2.2', 'Was passiert, wenn $z$ negativ ist? – Info B in 2.2'],
+         wo: ['Ein Produkt ist null, wenn ein Faktor null ist: Setzen Sie jeden Faktor einzeln gleich null.',
+              'Fehlt die Zahl ohne $x$: $x$ ausklammern, dann Nullprodukt. Nie durch $x$ teilen.',
+              'Mit $z = x^2$ wird $x^4$ zu $z^2$: Es entsteht eine quadratische Gleichung in $z$.',
+              'Am Ende zurück zu $x$: Aus $x^2 = z$ mit $z > 0$ werden zwei Werte $\\pm\\sqrt{z}$.',
+              '$x^2 = z$ mit negativem $z$ hat keine Lösung.'],
          ok: 'Die Faltmaschine läuft: Die langen Seiten stehen.' },
     3: { voll: 'f1f37bb2f67269caa13603b107251fc311fb5ba9d41e5b2a68c721f7816dd1e1',
          zeilen: ['d8282a60a0aaaf8c384427a0f4d335dbd0985d608616f459d0af53d2e23fdfec', 'b1202adce222ca16e8161bf757c599a6a82f17eb72e976df358302e16525475b',
                   'cde3140e172fc9a9dcd0273aeeb8ecc1b500143983c7bf63695e616bcb9c0f35', 'a816df6ec202f566203735be9a4027195d7ae347a5c194f93268486ea5fc4e59',
                   '99f808c490463937a46b0661eb7459c1977312bf1aee3cb21692e1bf5df114b6'],
-         wo: ['Teiler des absoluten Glieds – Info A in 2.3', 'Linearfaktor bei negativer Nullstelle – Info B in 2.3', 'Polynomdivision – Info A in 2.3',
-              'alle Nullstellen angeben (Schritt 4) – Info A in 2.3', 'höchstens $n$ Nullstellen – Merke in 2.3'],
+         wo: ['Ganzzahlige Nullstellen sind Teiler des absoluten Glieds – positive und negative.',
+              'Zur Nullstelle $x_1$ gehört der Faktor $(x - x_1)$. Achten Sie auf das Vorzeichen.',
+              'Dividieren wie bei Zahlen: höchste Potenz durch $x$ teilen, zurückmultiplizieren, abziehen – Schritt für Schritt.',
+              'Alle Nullstellen: die geratene und die aus dem Restterm (Lösungsformel).',
+              'Eine Funktion vom Grad $n$ hat höchstens $n$ Nullstellen.'],
          ok: 'Das Klebeband sitzt: Die Schachtel steht.' }
   };
+  // Code-Fragen auf der Seite: funktioniert ohne Skript, kein Hinweis aufs Skript (Lehrkraft 30.11.2026); Fragen = Code-Aufgabe 2.1/2.2/2.3 A7. Welche Antwort richtig ist, steht
+  // nicht im Quelltext – geprüft wird wie oben per SHA-256. Wer ankreuzt, füllt das Code-Feld Buchstabe für Buchstabe.
+  var FRAGEN = {
+    1: { vor: '', f: [
+      ['Grad von $f(x) = 2x^3 - x^5 + 4$', [['M', '$3$'], ['K', '$5$'], ['P', '$4$']]],
+      ['Leitkoeffizient von $g(x) = -3x\\,(x - 2)^2$', [['E', '$-12$'], ['U', '$3$'], ['A', '$-3$']]],
+      ['$y$-Achsenabschnitt von $h(x) = (x - 2)(x + 1)(x - 3)$', [['L', '$-6$'], ['R', '$6$'], ['S', '$0$']]],
+      ['Globalverlauf von $f(x) = 3x - 0{,}5x^4$', [['B', 'unten → oben'], ['D', 'oben → oben'], ['T', 'unten → unten']]],
+      ['Symmetrie von $G_f$ mit $f(x) = x^5 - 2x^3 + x$', [['I', 'zur $y$-Achse'], ['O', 'zum Ursprung'], ['W', 'keine']]],
+      ['Welcher Term ist <b>nicht</b> ganzrational?', [['F', '$3x^2 - \\sqrt{2}$'], ['G', '$(x - 1)^4$'], ['N', '$\\frac{2}{x} + 1$']]] ] },
+    2: { vor: '', f: [
+      ['Nullstellen von $f(x) = x\\,(x - 3)(x + 2)$', [['H', '$0;\\ 3;\\ -2$'], ['K', '$3;\\ -2$'], ['M', '$0;\\ -3;\\ 2$']]],
+      ['Nullstellen von $x^3 - 9x$', [['P', '$-3;\\ 3$'], ['A', '$-3;\\ 0;\\ 3$'], ['E', '$0;\\ 9$']]],
+      ['$x^4 - 5x^2 + 4 = 0$ mit $z = x^2$ ergibt', [['L', '$z = 1;\\ 4$'], ['D', '$z = -1;\\ -4$'], ['S', '$z = 1;\\ 2$']]],
+      ['Nullstellen von $x^4 - 5x^2 + 4$', [['B', '$1;\\ 4$'], ['U', '$1;\\ 2$'], ['L', '$\\pm 1;\\ \\pm 2$']]],
+      ['Anzahl der Nullstellen von $x^4 + 3x^2 + 2$', [['I', 'vier'], ['O', 'zwei'], ['E', 'keine']]] ] },
+    3: { vor: 'Alle Fragen gehören zu $f(x) = x^3 - 6x^2 + 5x + 12$.', f: [
+      ['ganzzahlige Kandidaten für Nullstellen', [['P', 'alle Teiler von $12$, mit $\\pm$'], ['K', 'nur $1, 2, 3, 4, 6, 12$'], ['M', 'nur $\\pm 1$ und $\\pm 12$']]],
+      ['$f(-1) = 0$; der Linearfaktor ist', [['E', '$(x - 1)$'], ['A', '$(x + 1)$'], ['U', '$-x$']]],
+      ['$f(x) : (x + 1) =$', [['L', '$x^2 - 5x + 12$'], ['T', '$x^2 + 7x + 12$'], ['K', '$x^2 - 7x + 12$']]],
+      ['alle Nullstellen von $f$', [['R', '$1;\\ -3;\\ -4$'], ['E', '$-1;\\ 3;\\ 4$'], ['S', '$-1;\\ 12$']]],
+      ['Eine Funktion 3. Grades hat höchstens … Nullstellen.', [['T', 'drei'], ['N', 'vier'], ['O', 'zwei']]] ] }
+  };
+  document.querySelectorAll('[data-fragen]').forEach(function (d) {
+    var nr = +d.dataset.fragen, F = FRAGEN[nr], box = d.querySelector('.fragen'), html = '';
+    if (F.vor) html += '<p>' + F.vor + '</p>';
+    html += '<p class="leise">Lösen Sie allein, vergleichen Sie im Team. Ihre Kreuze füllen das Code-Feld, „Maschine starten“ prüft.</p>';
+    F.f.forEach(function (q, i) {
+      html += '<fieldset class="frage"><legend>' + (i + 1) + '. ' + q[0] + '</legend><div class="wahl">' +
+        q[1].map(function (o) { return '<label><input type="radio" name="f' + nr + '-' + i + '" value="' + o[0] + '"><b>' + o[0] + '</b> ' + o[1] + '</label>'; }).join('') +
+        '</div></fieldset>';
+    });
+    box.innerHTML = html;
+    tex(box);
+    box.addEventListener('change', function () {
+      var code = F.f.map(function (q, i) { var r = box.querySelector('input[name="f' + nr + '-' + i + '"]:checked'); return r ? r.value : '·'; }).join('');
+      document.getElementById('code' + nr).value = code;
+    });
+  });
+
   var STAND = ['Ein flaches Stück Karton. Station 1 schneidet die Ecken aus.', 'Ecken ausgeschnitten. Station 2 faltet die langen Seiten hoch.',
     'Lange Seiten gefaltet. Station 3 faltet und klebt die kurzen Seiten.', 'Die Schachtel steht. Das Controlling (Station 4) prüft sie, sobald 2.4 da ist.',
     'Geprüft. Fehlt nur noch ein echter Kundenauftrag.', 'Versandfertig!'];
@@ -311,7 +374,7 @@ window.addEventListener('DOMContentLoaded', function () {
       Promise.all(code.split('').map(function (L, i) { return sha('vw|' + nr + '|' + i + '|' + L); })).then(function (hs) {
         var i = hs.findIndex(function (x, k) { return x !== st.zeilen[k]; });
         m.className = 'meldung nein';
-        m.innerHTML = 'Die Maschine stoppt bei Frage ' + (i + 1) + '.<span class="wo">Lesen Sie dort nach: ' + st.wo[i] + '. Rechnen Sie die Frage im Team noch einmal.</span>';
+        m.innerHTML = 'Die Maschine stoppt bei Frage ' + (i + 1) + '.<span class="wo">Erinnerung: ' + st.wo[i] + ' Rechnen Sie die Frage im Team noch einmal.</span>';
         tex(m);
       });
     });
