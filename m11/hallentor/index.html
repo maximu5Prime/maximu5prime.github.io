@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de" data-fach="mathematik">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nullstellen: Ausklammern, Substitution · M11</title>
+  <meta name="description" content="Nullstellen ganzrationaler Funktionen mit Nullprodukt, Ausklammern und Substitution – vier Videos mit Fragen.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/static/v2/base.css">
+  <link rel="stylesheet" href="/static/v2/farben.css">
+  <link rel="stylesheet" href="/static/v2/video-quiz.css">
+  <link rel="stylesheet" href="/static/katex/katex.min.css">
+  <script defer src="/static/katex/katex.min.js"></script>
+  <script defer src="/static/katex/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+  <script defer src="/static/v2/aha-lib.js"></script>
+  <script defer src="/static/v2/video-quiz.js"></script>
+</head>
+<body>
+<!-- Video-Seite (29.11.2026), FT11 LB2 2.2. QR im Skript 2.2: Aufgabe 1 (ohne Marke = #aufgabe1), Aufgabe 2 #aufgabe2, Aufgabe 4 #aufgabe4, Aufgabe 6 #aufgabe6. Quelle 04_Kurse/…/02_Nullstellen_Ausklammern_Substitution/video/ — nach Neubau mp4 + vtt + jpg hierher kopieren. Musterlösungen zu Skript-Aufgaben: Ausnahme wie beim Wochenpaket LB1 (Konzept LB2, Vikunja #85). -->
+<div class="wrap">
+
+  <nav class="bar">
+    <a class="back" href="/m11/">← M11</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell/Dunkel umschalten">◐</button>
+  </nav>
+
+  <header class="hero">
+    <div class="kurs">M11 · Ganzrationale Funktionen</div>
+    <h1>Nullstellen: <mark>Ausklammern</mark>, Substitution</h1>
+    <p>Produkt gleich null, x ausklammern, aus Grad 4 wird Grad 2.</p>
+  </header>
+
+  <h2 class="etappe"><span>1</span>Anschauen und mitdenken</h2>
+  <div id="vq"></div>
+
+  <details class="warum flach">
+    <summary class="etappe"><span>2</span>Warum?</summary>
+    <div class="warum-inhalt">
+      <div class="schritt"><span>•</span><div>Ein Produkt ist null, wenn ein Faktor null ist. Deshalb lohnt sich jede Produktform.</div></div>
+      <div class="schritt"><span>•</span><div>Fehlt das absolute Glied, steckt in jedem Summanden ein $x$: ausklammern. Durch $x$ teilen verliert die Lösung $x = 0$.</div></div>
+      <div class="schritt"><span>•</span><div>Bei $x^4$, $x^2$ und einer Zahl wird mit $z = x^2$ eine quadratische Gleichung daraus. Am Ende zurück zu $x$: Aus $z > 0$ werden zwei Lösungen, aus $z < 0$ keine.</div></div>
+    </div>
+  </details>
+  <a class="zum-ueben" href="/m11/verpackung/"><span>Escape: Das Verpackungswerk<small>Station 2 – Halle</small></span><span>→</span></a>
+  <nav class="pager2" aria-label="Themen">
+    <a href="/m11/ganzrational/"><span>← Voriges Thema</span>Ganzrationale Funktionen</a>
+    <a class="next" href="/m11/polynomdivision/"><span>Nächstes Thema →</span>Polynomdivision</a>
+  </nav>
+  <footer class="fuss">
+    <span>Mathematik · FOS Technik</span>
+    <span><a href="/">Startseite</a> · <a href="/archiv/">Archiv</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
+  </footer>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var V = function (n) { return { src: 'MT11_2-2_VID_' + n + '.mp4', vtt: 'MT11_2-2_VID_' + n + '.vtt', poster: 'MT11_2-2_VID_' + n + '.jpg' }; };
+  VideoQuiz.mount('vq', { videos: [
+    Object.assign({ id: 'aufgabe1', titel: 'Aufgabe 1', stopps: [
+      { vor: 'Dritter Faktor', typ: 'zahl', frage: 'Rechnen Sie selbst: $21 - 2x = 0$ ergibt $x = \\ldots$', richtig: 10.5, toleranz: 0.01, zurueck: 'Zweiter Faktor', erklaerung: '$2x = 21$, also $x = 10{,}5$.' },
+      { vor: 'Eine echte Schachtel', typ: 'wahl', frage: 'Für welche $x$ entsteht eine echte Schachtel?', optionen: ['$0 < x < 10{,}5$', '$0 < x < 14{,}85$', 'für alle $x > 0$'], richtig: 0, zurueck: 'Bei x gleich null', erklaerung: 'Ab $x = 10{,}5$ ist die kurze Seite weg.' }
+    ] }, V('Aufgabe1')),
+    Object.assign({ id: 'aufgabe2', titel: 'Aufgabe 2', stopps: [
+      { vor: 'Teil b: Hier steckt', typ: 'wahl', frage: 'Was klammern Sie bei $2x^4 + 6x^3$ aus?', optionen: ['$2x^3$', '$x$', '$2x^4$'], richtig: 0, zurueck: 'Teil a', erklaerung: 'So viel wie in beiden Summanden steckt: $2x^3$. Dann bleibt $(x + 3)$.' }
+    ] }, V('Aufgabe2')),
+    Object.assign({ id: 'aufgabe4', titel: 'Aufgabe 4', stopps: [
+      { vor: 'Jetzt zurück zu x', typ: 'wahl', frage: 'Aus $z = 9$ und $z = 4$ folgen wie viele Werte für $x$?', optionen: ['vier', 'zwei', 'drei'], richtig: 0, zurueck: 'Lösungsformel: dreizehn', erklaerung: '$x^2 = 9$ gibt $\\pm 3$, $x^2 = 4$ gibt $\\pm 2$.' },
+      { vor: 'Also gibt es kein x', typ: 'wahl', frage: '$z = -1$ und $z = -4$: Wie viele Nullstellen?', optionen: ['keine', 'zwei', 'vier'], richtig: 0, zurueck: 'Teil c', erklaerung: '$x^2$ ist nie negativ.' }
+    ] }, V('Aufgabe4')),
+    Object.assign({ id: 'aufgabe6', titel: 'Aufgabe 6', stopps: [
+      { vor: 'x² gleich fünfundzwanzig', typ: 'zahl', frage: 'Wie breit ist die Halle am Boden (in m)?', richtig: 10, toleranz: 0, zurueck: 'Lösungsformel: fünfzehn', erklaerung: 'Nullstellen $\\pm 5$: von $-5$ bis $5$ sind es $10$ m.' }
+    ] }, V('Aufgabe6'))
+  ] });
+});
+</script>
+</body>
+</html>

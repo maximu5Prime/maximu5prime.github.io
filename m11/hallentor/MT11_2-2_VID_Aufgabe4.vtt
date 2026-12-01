@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00.800 --> 00:03.339
+Aufgabe vier: Dreimal Substitution, und jedes Mal kommt eine andere Anzahl von Nullstellen heraus.
+
+00:04.666 --> 00:06.093
+Zuerst die Aufgabe lesen.
+
+00:06.433 --> 00:09.834
+Gesucht sind die Nullstellen: f von x gleich null.
+
+00:10.166 --> 00:21.165
+Vorgegeben ist die Substitution z gleich x². Dann wird x⁴ zu z², und am Ende musst du zurück zu x.
+
+00:23.300 --> 00:30.024
+Teil a: Statt x² schreibst du z, statt x⁴ dann z².
+
+00:30.366 --> 00:38.946
+Lösungsformel: dreizehn plus minus fünf, geteilt durch zwei. Also z gleich neun und z gleich vier.
+
+00:39.266 --> 00:59.032
+Jetzt zurück zu x: x² gleich neun gibt plus und minus drei. x² gleich vier gibt plus und minus zwei.
+
+00:59.366 --> 01:00.948
+Vier Nullstellen.
+
+01:04.166 --> 01:07.526
+Teil b: Erst durch zwei teilen, dann ersetzen.
+
+01:07.866 --> 01:12.589
+Das gibt z gleich zwei und z gleich minus drei.
+
+01:12.933 --> 01:22.189
+x² gleich zwei gibt plus und minus Wurzel zwei. Aber x² gleich minus drei hat keine Lösung: Ein Quadrat ist nie negativ.
+
+01:22.533 --> 01:24.228
+Zwei Nullstellen.
+
+01:27.366 --> 01:31.275
+Teil c: z² plus fünf z plus vier.
+
+01:31.600 --> 01:38.163
+Lösungen: z gleich minus eins und z gleich minus vier. Beide negativ.
+
+01:38.500 --> 01:48.850
+Also gibt es kein x. Der Graph liegt ganz über der x-Achse: keine Nullstelle.
+
+01:52.000 --> 02:03.391
+Merke: Aus jedem positiven z werden zwei x, aus einem negativen z keins. Und am Ende immer zurück zu x.

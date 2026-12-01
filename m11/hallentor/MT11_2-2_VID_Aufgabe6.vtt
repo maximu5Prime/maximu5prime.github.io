@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00.800 --> 00:05.963
+Aufgabe sechs: Das Dach einer Leichtbauhalle. Wie breit ist sie am Boden?
+
+00:07.300 --> 00:10.970
+Lies zuerst die Aufgabe ganz durch. Dann markierst du: Was ist gegeben, was ist gesucht?
+
+00:11.300 --> 00:20.677
+Gegeben: Der Ursprung liegt in der Mitte am Boden. Der Boden ist also die x-Achse, die Mitte ist x gleich null.
+
+00:21.000 --> 00:24.901
+Gesucht in a: die Breite am Boden. Dort ist die Höhe null. Du suchst also die Nullstellen von w.
+
+00:25.233 --> 00:30.721
+In b ist die Höhe in der Mitte gesucht. Das ist der Funktionswert an der Stelle null.
+
+00:31.066 --> 00:37.241
+Und symmetrisch begründest du am Term: Du schaust dir die Hochzahlen an.
+
+00:39.366 --> 00:42.777
+Jetzt rechnen. Gesucht sind die Stellen, an denen das Dach den Boden berührt.
+
+00:43.100 --> 00:57.367
+Ansatz: w von x gleich null. Die Kommazahlen stören. Mal minus fünfzig macht daraus ganze Zahlen.
+
+00:57.700 --> 01:04.085
+Es bleibt x⁴ minus fünfzehn x² minus zweihundertfünfzig gleich null.
+
+01:04.433 --> 01:07.572
+Substitution z gleich x².
+
+01:07.900 --> 01:13.807
+Lösungsformel: fünfzehn plus minus fünfunddreißig, geteilt durch zwei.
+
+01:14.133 --> 01:21.620
+z gleich fünfundzwanzig. Minus zehn fällt weg, weil ein Quadrat nicht negativ ist.
+
+01:21.966 --> 01:27.976
+x² gleich fünfundzwanzig: x gleich plus und minus fünf.
+
+01:28.300 --> 01:32.562
+Von minus fünf bis plus fünf: Die Halle ist am Boden zehn Meter breit.
+
+01:33.500 --> 01:40.449
+Teil b: In der Mitte setzt du null ein. w von null ist fünf, die Halle ist dort fünf Meter hoch.
+
+01:40.766 --> 01:48.473
+Und die Symmetrie: Im Term stehen nur gerade Hochzahlen. Also ist der Querschnitt symmetrisch zur y-Achse.

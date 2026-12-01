@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00.800 --> 00:05.990
+Aufgabe eins: Wann hat die Schachtel aus dem DIN-A4-Blatt das Volumen null?
+
+00:07.333 --> 00:08.760
+Zuerst die Aufgabe lesen.
+
+00:09.100 --> 00:23.082
+Gegeben: ein DIN-A4-Blatt, also neunundzwanzig Komma sieben mal einundzwanzig Zentimeter. x ist die Seite der ausgeschnittenen Quadrate.
+
+00:23.400 --> 00:27.888
+Gesucht: die Nullstellen von V. Du setzt also V von x gleich null.
+
+00:28.233 --> 00:33.294
+Und du sollst erklären, was sie bedeuten: Volumen null heißt, es gibt keine Schachtel.
+
+00:35.433 --> 00:38.702
+Nullstellen heißt: V von x gleich null. Und V ist schon ein Produkt aus drei Faktoren.
+
+00:39.033 --> 00:44.713
+Satz vom Nullprodukt: Ein Produkt ist null, wenn einer der Faktoren null ist.
+
+00:45.733 --> 00:47.112
+Erster Faktor: x gleich null.
+
+00:48.133 --> 00:57.802
+Zweiter Faktor: 29,7 minus zwei x gleich null. Also x gleich 14,85.
+
+00:58.833 --> 01:06.686
+Dritter Faktor: 21 minus zwei x gleich null. Also x gleich 10,5.
+
+01:08.733 --> 01:14.476
+So sieht der Graph aus. Die drei Nullstellen liegen bei null, 10,5 und 14,85.
+
+01:14.800 --> 01:18.341
+Bei x gleich null wird nichts hochgeklappt. Es gibt keine Schachtel.
+
+01:18.666 --> 01:24.358
+Bei 10,5 ist die kurze Seite des Blattes ganz weggeschnitten. Auch keine Schachtel.
+
+01:24.700 --> 01:30.144
+Und 14,85 geht gar nicht: So viel kann man vom Blatt nicht wegschneiden.
+
+01:30.466 --> 01:36.378
+Eine echte Schachtel gibt es also nur für x zwischen null und 10,5. Das ist die Definitionsmenge.
