@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00.800 --> 00:05.740
+Aufgabe fünf: Bei Grad vier dividierst du zweimal.
+
+00:07.066 --> 00:08.572
+Zuerst die Aufgabe lesen.
+
+00:08.900 --> 00:13.491
+Gesucht sind alle Nullstellen. Bei Grad vier können es bis zu vier sein.
+
+00:13.833 --> 00:22.487
+Der Hinweis: zweimal dividieren. Jede Division macht den Grad um eins kleiner, von vier auf drei auf zwei.
+
+00:24.633 --> 00:30.657
+Teiler von zwölf probieren. Eins klappt nicht, minus eins schon.
+
+00:32.400 --> 00:35.524
+Erste Division durch x plus eins.
+
+00:35.866 --> 00:40.996
+x⁴ durch x ist x³. Mal x plus eins: x⁴ plus x³.
+
+00:41.333 --> 00:46.695
+Abziehen: minus drei x³. Minus sieben x² herunter.
+
+00:47.033 --> 00:56.979
+Minus drei x² ist der nächste Summand im Ergebnis. Mal x plus eins: minus drei x³ minus drei x².
+
+00:57.300 --> 01:02.012
+Abziehen: minus vier x². Plus acht x herunter.
+
+01:02.333 --> 01:10.756
+Minus vier x. Mal x plus eins: minus vier x² minus vier x.
+
+01:11.100 --> 01:14.873
+Abziehen: zwölf x. Plus zwölf herunter.
+
+01:15.200 --> 01:20.460
+Plus zwölf. Mal x plus eins: zwölf x plus zwölf.
+
+01:20.800 --> 01:22.584
+Rest null.
+
+01:25.433 --> 01:34.473
+Übrig ist ein Polynom dritten Grades. Wieder raten: p von zwei ist null.
+
+01:36.200 --> 01:39.723
+Zweite Division, diesmal durch x minus zwei.
+
+01:40.066 --> 01:44.892
+x² ins Ergebnis. Mal x minus zwei: x³ minus zwei x².
+
+01:45.233 --> 01:48.412
+Abziehen: minus x². Minus vier x herunter.
+
+01:48.733 --> 01:56.257
+Minus x. Mal x minus zwei: minus x² plus zwei x.
+
+01:56.600 --> 01:59.447
+Abziehen: minus sechs x. Plus zwölf herunter.
+
+01:59.766 --> 02:04.894
+Minus sechs. Mal x minus zwei: minus sechs x plus zwölf.
+
+02:05.233 --> 02:06.300
+Rest null.
+
+02:08.633 --> 02:15.902
+Der Rest x² minus x minus sechs gibt drei und minus zwei.
+
+02:16.233 --> 02:20.195
+Alle vier Nullstellen: minus zwei, minus eins, zwei und drei. Grad vier, vier Nullstellen, mehr geht nicht.

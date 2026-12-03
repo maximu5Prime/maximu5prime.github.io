@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00.800 --> 00:06.649
+Aufgabe eins: Wir prüfen die Nullstelle eins und dividieren dann.
+
+00:07.966 --> 00:09.472
+Zuerst die Aufgabe lesen.
+
+00:09.800 --> 00:16.792
+Gegeben ist schon eine Nullstelle: eins. Prüfen heißt: f von eins ausrechnen, es muss null herauskommen.
+
+00:17.133 --> 00:22.219
+Gesucht sind alle Nullstellen. Dafür dividierst du durch x minus eins und löst den Rest.
+
+00:24.366 --> 00:29.490
+Probe: Eins minus sechs plus elf minus sechs ergibt null. Eins ist also eine Nullstelle.
+
+00:31.533 --> 00:34.201
+Darum dividieren wir durch x minus eins.
+
+00:34.533 --> 00:37.554
+x³ geteilt durch x ist x².
+
+00:37.900 --> 00:42.632
+x² mal x minus eins ist x³ minus x².
+
+00:43.300 --> 00:54.290
+Abziehen: Minus sechs x² minus minus x² ist minus fünf x². Plus elf x holst du herunter.
+
+00:55.333 --> 01:00.289
+Minus fünf x² geteilt durch x ist minus fünf x.
+
+01:00.633 --> 01:07.995
+Minus fünf x mal x minus eins ergibt minus fünf x² plus fünf x.
+
+01:08.666 --> 01:17.222
+Abziehen: Elf x minus fünf x ist sechs x. Minus sechs holst du herunter.
+
+01:18.266 --> 01:21.291
+Sechs x geteilt durch x ist plus sechs.
+
+01:21.633 --> 01:26.568
+Sechs mal x minus eins ergibt sechs x minus sechs.
+
+01:27.233 --> 01:30.807
+Abziehen ergibt null. Kein Rest.
+
+01:33.833 --> 01:36.972
+Der Rest ist x² minus fünf x plus sechs. Lösungsformel: fünf plus minus eins, geteilt durch zwei.
+
+01:37.300 --> 01:40.312
+Das ergibt drei und zwei.
+
+01:40.633 --> 01:46.500
+Mit der Eins von vorhin: Die Nullstellen sind eins, zwei und drei.

@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00.800 --> 00:07.571
+Aufgabe drei. Teil a rechnen wir ganz, bei b und c schauen wir auf das Neue.
+
+00:08.900 --> 00:10.406
+Zuerst die Aufgabe lesen.
+
+00:10.733 --> 00:15.597
+Gesucht sind alle Nullstellen. Bei Grad drei sind es höchstens drei.
+
+00:15.933 --> 00:23.282
+Der Weg ist vorgegeben: erst eine Nullstelle raten, mit den Teilern des absoluten Glieds, dann dividieren.
+
+00:25.400 --> 00:30.559
+Teil a: Teiler von zwei probieren. f von eins ist null.
+
+00:32.300 --> 00:35.339
+Also dividieren wir durch x minus eins.
+
+00:35.666 --> 00:41.622
+x³ durch x ist x². Mal x minus eins: x³ minus x².
+
+00:41.966 --> 00:46.511
+Abziehen: minus x². Minus x herunter.
+
+00:46.833 --> 00:52.892
+Minus x² durch x ist minus x. Mal x minus eins: minus x² plus x.
+
+00:53.233 --> 00:56.634
+Abziehen: minus zwei x. Plus zwei herunter.
+
+00:56.966 --> 01:03.803
+Minus zwei x durch x ist minus zwei. Mal x minus eins: minus zwei x plus zwei.
+
+01:04.133 --> 01:05.252
+Rest null.
+
+01:07.600 --> 01:17.453
+Lösungsformel: zwei und minus eins. Zusammen mit der Eins: minus eins, eins und zwei.
+
+01:17.800 --> 01:25.032
+Teil b: g von minus eins ist null. Der Faktor heißt also x plus eins.
+
+01:25.366 --> 01:35.639
+Beim Dividieren nicht vergessen: x² fehlt, also plus null x² ergänzen. Ergebnis: x² minus x minus zwölf.
+
+01:35.966 --> 01:42.738
+Das gibt vier und minus drei. Nullstellen: minus drei, minus eins und vier.
+
+01:44.666 --> 01:51.910
+Teil c: k von eins ist null. Die Division ergibt x² plus zwei x plus drei.
+
+01:52.233 --> 01:59.080
+Jetzt die Diskriminante: vier minus zwölf ist minus acht. Negativ, also keine weitere Lösung.
+
+01:59.400 --> 02:02.663
+k hat nur die eine Nullstelle eins. Auch das kann passieren.

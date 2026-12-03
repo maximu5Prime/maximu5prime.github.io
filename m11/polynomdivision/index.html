@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de" data-fach="mathematik">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polynomdivision · M11</title>
+  <meta name="description" content="Polynomdivision Schritt für Schritt: Nullstelle raten, dividieren, Restterm lösen – fünf Videos mit Fragen zwischendurch.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/static/v2/base.css">
+  <link rel="stylesheet" href="/static/v2/farben.css">
+  <link rel="stylesheet" href="/static/v2/video-quiz.css">
+  <link rel="stylesheet" href="/static/katex/katex.min.css">
+  <script defer src="/static/katex/katex.min.js"></script>
+  <script defer src="/static/katex/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+  <script defer src="/static/v2/aha-lib.js"></script>
+  <script defer src="/static/v2/video-quiz.js"></script>
+</head>
+<body>
+<!-- Video-Seite (29.11.2026), FT11 LB2 2.3 (Lernpfad, Stundenauftrag 148). QR im Skript 2.3: Info A (ohne Marke = #ablauf), Info B #luecke,
+     Aufgabe 1 #aufgabe1, Aufgabe 3 #aufgabe3, Aufgabe 5 #aufgabe5. Quelle 04_Kurse/…/03_Polynomdivision/video/ — nach Neubau mp4 + vtt + jpg hierher
+     kopieren. Musterlösungen zu Skript-Aufgaben: Ausnahme wie beim Wochenpaket LB1 (Konzept LB2, Vikunja #85). -->
+<div class="wrap">
+
+  <nav class="bar">
+    <a class="back" href="/m11/">← M11</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell/Dunkel umschalten">◐</button>
+  </nav>
+
+  <header class="hero">
+    <div class="kurs">M11 · Ganzrationale Funktionen</div>
+    <h1><mark>Polynomdivision</mark></h1>
+    <p>Eine Nullstelle raten, durch den Linearfaktor dividieren, den Rest lösen.</p>
+  </header>
+
+  <h2 class="etappe"><span>1</span>Anschauen und mitdenken</h2>
+  <div id="vq"></div>
+
+  <details class="warum flach">
+    <summary class="etappe"><span>2</span>Warum?</summary>
+    <div class="warum-inhalt">
+      <div class="schritt"><span>•</span><div>Ist $x_1$ eine Nullstelle, dann ist $(x - x_1)$ ein Faktor: $f(x) = (x - x_1) \cdot (\ldots)$. Die Division findet die Klammer.</div></div>
+      <div class="schritt"><span>•</span><div>Bei ganzen Koeffizienten ist jede ganzzahlige Nullstelle ein Teiler des absoluten Glieds – deshalb probiert man genau diese Zahlen.</div></div>
+      <div class="schritt"><span>•</span><div>Der Rest muss $0$ sein. Bleibt etwas übrig, war $x_1$ keine Nullstelle oder die Rechnung hat einen Fehler.</div></div>
+      <div class="schritt"><span>•</span><div>Jede Division senkt den Grad um eins. Deshalb hat eine Funktion vom Grad $n$ höchstens $n$ Nullstellen.</div></div>
+    </div>
+  </details>
+  <a class="zum-ueben" href="/m11/verpackung/"><span>Escape: Das Verpackungswerk<small>Station 3 – Versand</small></span><span>→</span></a>
+  <nav class="pager2" aria-label="Themen">
+    <a href="/m11/hallentor/"><span>← Voriges Thema</span>Nullstellen: Ausklammern, Substitution</a>
+  </nav>
+  <footer class="fuss">
+    <span>Mathematik · FOS Technik</span>
+    <span><a href="/">Startseite</a> · <a href="/archiv/">Archiv</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
+  </footer>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var V = function (n) { return { src: 'MT11_2-3_VID_' + n + '.mp4', vtt: 'MT11_2-3_VID_' + n + '.vtt', poster: 'MT11_2-3_VID_' + n + '.jpg' }; };
+  VideoQuiz.mount('vq', { videos: [
+    Object.assign({ id: 'ablauf', titel: 'Der Ablauf', stopps: [
+      { vor: 'Erster Schritt: Teile', typ: 'wahl', frage: 'Was ergibt $x^3 : x$?', optionen: ['$x^2$', '$x^3$', '$3x$'], richtig: 0,
+        zurueck: 'Wir teilen f von x', erklaerung: 'Beim Teilen durch $x$ wird die Hochzahl um eins kleiner: $x^3 : x = x^2$.' },
+      { vor: 'Und ziehst es ab', typ: 'wahl', frage: 'Was ergibt $-2x^2 - (-x^2)$?', optionen: ['$-x^2$', '$-3x^2$', '$x^2$'], richtig: 0,
+        zurueck: 'Jetzt rückwärts', erklaerung: 'Minus mal minus wird plus: $-2x^2 + x^2 = -x^2$.' },
+      { vor: 'Du bekommst drei', typ: 'wahl', frage: 'Welche Lösungen hat $x^2 - x - 6 = 0$?', optionen: ['$3$ und $-2$', '$-3$ und $2$', '$6$ und $-1$'], richtig: 0,
+        zurueck: 'Übrig bleibt', erklaerung: '$x = \\frac{1 \\pm 5}{2}$, also $3$ und $-2$. Probe: $3 \\cdot (-2) = -6$.' }
+    ] }, V('Polynomdivision')),
+    Object.assign({ id: 'luecke', titel: 'Mit Lücke', stopps: [
+      { vor: 'Vorsicht beim Vorzeichen', typ: 'wahl', frage: 'Zur Nullstelle $x_1 = -1$ gehört welcher Faktor?', optionen: ['$(x + 1)$', '$(x - 1)$', '$(-x)$'], richtig: 0,
+        zurueck: 'f von minus eins', erklaerung: '$x - (-1) = x + 1$. Probe: Für $x = -1$ ist $x + 1 = 0$.' },
+      { vor: 'Vor dem Dividieren', typ: 'wahl', frage: 'Wie schreiben Sie den Dividenden $x^3 - 7x - 6$ für die Division?',
+        optionen: ['$x^3 + 0x^2 - 7x - 6$', '$x^3 - 7x - 6$ (so lassen)', '$x^3 - 7x^2 - 6$'], richtig: 0,
+        zurueck: 'Vorsicht beim Vorzeichen', erklaerung: 'Die fehlende Potenz $x^2$ kommt mit $0$ dazu, sonst stehen $x$ und $x^2$ untereinander.' }
+    ] }, V('Luecke')),
+    Object.assign({ id: 'aufgabe1', titel: 'Aufgabe 1', stopps: [
+      { vor: 'x² mal x minus eins', typ: 'wahl', frage: 'Was ergibt $x^2 \\cdot (x - 1)$?', optionen: ['$x^3 - x^2$', '$x^3 - 1$', '$x^2 - x$'], richtig: 0,
+        zurueck: 'x³ geteilt durch x', erklaerung: 'Jeden Summanden der Klammer mit $x^2$ malnehmen: $x^3 - x^2$.' },
+      { vor: 'Das ergibt drei und zwei', typ: 'wahl', frage: 'Welche Lösungen hat $x^2 - 5x + 6 = 0$?', optionen: ['$2$ und $3$', '$-2$ und $-3$', '$1$ und $6$'], richtig: 0,
+        zurueck: 'Der Rest ist', erklaerung: '$x = \\frac{5 \\pm 1}{2}$, also $3$ und $2$.' }
+    ] }, V('Aufgabe1')),
+    Object.assign({ id: 'aufgabe3', titel: 'Aufgabe 3', stopps: [
+      { vor: 'Teil b: g von minus eins', typ: 'wahl', frage: '$g(-1) = 0$. Durch welchen Faktor dividieren Sie?', optionen: ['$(x + 1)$', '$(x - 1)$', '$(x - 12)$'], richtig: 0,
+        zurueck: 'Lösungsformel: zwei', erklaerung: 'Nullstelle $-1$ gibt den Faktor $(x + 1)$.' },
+      { vor: 'Jetzt die Diskriminante', typ: 'wahl', frage: 'Wie viele Lösungen hat $x^2 + 2x + 3 = 0$?', optionen: ['keine', 'eine', 'zwei'], richtig: 0,
+        zurueck: 'Teil c', erklaerung: '$D = 4 - 12 = -8 < 0$: keine Lösung.' }
+    ] }, V('Aufgabe3')),
+    Object.assign({ id: 'aufgabe5', titel: 'Aufgabe 5', stopps: [
+      { vor: 'Übrig ist ein Polynom dritten Grades', typ: 'info',
+        text: 'Nach der ersten Division ist der Grad um eins kleiner. Für das Polynom 3. Grades raten Sie wieder – auch $-1$ darf noch einmal vorkommen.' },
+      { vor: 'Alle vier Nullstellen', typ: 'zahl', frage: 'Wie viele Nullstellen kann eine Funktion vom Grad $4$ höchstens haben?', richtig: 4, toleranz: 0,
+        zurueck: 'Der Rest x² minus', erklaerung: 'Grad $n$ heißt höchstens $n$ Nullstellen – hier vier.' }
+    ] }, V('Aufgabe5'))
+  ] });
+});
+</script>
+</body>
+</html>

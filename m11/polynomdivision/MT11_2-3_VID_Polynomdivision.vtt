@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00.800 --> 00:06.530
+Polynomdivision: So findest du Nullstellen, wenn Ausklammern und Substitution nicht helfen.
+
+00:07.866 --> 00:09.372
+Zuerst die Aufgabe lesen.
+
+00:09.700 --> 00:13.939
+Gesucht sind die Nullstellen, also die Lösungen von f von x gleich null.
+
+00:16.066 --> 00:26.518
+Hier ist f von x gleich x³ minus zwei x² minus fünf x plus sechs. Ausklammern geht nicht, Substitution auch nicht.
+
+00:26.866 --> 00:35.557
+Also raten wir eine Nullstelle. Infrage kommen die Teiler von sechs: plus minus eins, zwei, drei und sechs.
+
+00:35.900 --> 00:44.282
+Wir probieren eins: eins minus zwei minus fünf plus sechs ergibt null. Treffer! Am Graphen siehst du: Bei eins schneidet er die x-Achse.
+
+00:46.600 --> 00:54.442
+Warum hilft uns die Eins? Aus Lernbereich eins kennst du die Produktform, zum Beispiel x minus eins mal x minus vier.
+
+00:54.766 --> 01:02.673
+Jeder Faktor gehört zu einer Nullstelle: Aus x minus eins wird die Eins, aus x minus vier die Vier.
+
+01:05.000 --> 01:15.726
+Das gilt auch umgekehrt: Weil f von eins null ist, steckt in f der Faktor x minus eins. Der zweite Faktor ist noch unbekannt.
+
+01:17.066 --> 01:23.899
+Bei Zahlen kennst du das: Einundfünfzig ist drei mal etwas.
+
+01:24.233 --> 01:31.535
+Das Etwas findest du durch Teilen: einundfünfzig durch drei ist siebzehn.
+
+01:32.866 --> 01:41.762
+Genauso hier: Den unbekannten Faktor findest du, indem du f von x durch x minus eins teilst. Das ist die Polynomdivision.
+
+01:45.100 --> 01:55.810
+Das funktioniert wie die schriftliche Division von Zahlen. Jede Potenz hat dabei ihre eigene Farbe.
+
+01:56.133 --> 02:02.518
+Erster Schritt: Teile x³ durch x. Das ergibt x². Das kommt rechts ins Ergebnis.
+
+02:03.866 --> 02:23.018
+Jetzt rückwärts: x² mal x ist x³. x² mal minus eins ist minus x². Das schreibst du darunter.
+
+02:24.366 --> 02:43.404
+Und ziehst es ab. x³ fällt weg. Minus zwei x² minus minus x² ist minus x². Die minus fünf x holst du herunter.
+
+02:44.733 --> 02:50.218
+Wieder von vorn: Minus x² geteilt durch x ist minus x.
+
+02:51.566 --> 03:02.786
+Minus x mal x minus eins ergibt minus x² plus x.
+
+03:04.133 --> 03:17.459
+Abziehen: Minus fünf x minus x ist minus sechs x. Die plus sechs holst du herunter.
+
+03:18.800 --> 03:23.455
+Minus sechs x geteilt durch x ist minus sechs.
+
+03:24.800 --> 03:32.358
+Minus sechs mal x minus eins ergibt minus sechs x plus sechs.
+
+03:33.700 --> 03:40.380
+Abziehen ergibt null. Der Rest ist null, also hast du richtig gerechnet.
+
+03:46.200 --> 03:56.480
+Jetzt füllt das Ergebnis das Kästchen: f von x ist x minus eins mal x² minus x minus sechs.
+
+03:56.800 --> 04:00.512
+Den zweiten Faktor löst du mit der Lösungsformel.
+
+04:00.833 --> 04:08.945
+Du bekommst drei und minus zwei. Am Graphen siehst du die beiden anderen Schnittpunkte.
+
+04:09.266 --> 04:16.006
+Vergiss die geratene Eins nicht! f hat die Nullstellen minus zwei, eins und drei.
+
+04:16.333 --> 04:23.012
+Und f lässt sich als Produkt schreiben: x minus eins, mal x plus zwei, mal x minus drei.
+
+04:25.333 --> 04:38.202
+Merke: raten, dividieren, den Rest lösen und alle Nullstellen angeben.

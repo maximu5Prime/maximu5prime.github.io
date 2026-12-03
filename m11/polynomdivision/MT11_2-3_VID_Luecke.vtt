@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00.800 --> 00:08.234
+Polynomdivision, wenn eine Potenz fehlt und die Nullstelle negativ ist.
+
+00:09.566 --> 00:11.072
+Zuerst die Aufgabe lesen.
+
+00:11.400 --> 00:18.833
+Gesucht sind die Nullstellen. Schau dir den Term genau an: Es fehlt x². Das merkst du dir für die Division.
+
+00:20.966 --> 00:26.639
+In f fehlt x². Schau genau hin: Nach x³ kommt gleich minus sieben x.
+
+00:26.966 --> 00:33.223
+Wir probieren die Teiler von sechs. f von eins ist minus zwölf, das ist keine Nullstelle.
+
+00:33.566 --> 00:39.705
+f von minus eins ist null. Treffer!
+
+00:40.733 --> 00:50.132
+Vorsicht beim Vorzeichen: Zur Nullstelle minus eins gehört x minus minus eins, also x plus eins.
+
+00:52.166 --> 01:10.308
+Vor dem Dividieren schreibst du die fehlende Potenz dazu: plus null x². Sonst verrutschen die Spalten.
+
+01:10.633 --> 01:13.325
+x³ geteilt durch x ist x².
+
+01:13.666 --> 01:18.455
+x² mal x plus eins ist x³ plus x².
+
+01:19.133 --> 01:27.944
+Abziehen: Null x² minus x² ist minus x². Minus sieben x holst du herunter.
+
+01:28.966 --> 01:31.839
+Minus x² geteilt durch x ist minus x.
+
+01:32.166 --> 01:36.984
+Minus x mal x plus eins ergibt minus x² minus x.
+
+01:37.666 --> 01:42.791
+Abziehen: Minus sieben x minus minus x ist minus sechs x. Minus sechs holst du herunter.
+
+01:43.833 --> 01:47.665
+Minus sechs x geteilt durch x ist minus sechs.
+
+01:48.000 --> 01:52.475
+Minus sechs mal x plus eins ergibt minus sechs x minus sechs.
+
+01:53.133 --> 01:56.259
+Abziehen ergibt null. Rest null, die Rechnung stimmt.
+
+01:59.800 --> 02:04.992
+x² minus x minus sechs hat die Lösungen drei und minus zwei.
+
+02:05.333 --> 02:08.600
+Mit der geratenen minus eins: Die Nullstellen sind minus zwei, minus eins und drei.
+
+02:10.633 --> 02:21.245
+Merke: Fehlende Potenzen mit null ergänzen. Bei einer negativen Nullstelle wird aus dem Minus ein Plus.
