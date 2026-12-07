@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00.800 --> 00:05.359
+Eine Ungleichung wie f von x größer null löst du mit einer Skizze. Eine Wertetabelle brauchst du nicht.
+
+00:06.700 --> 00:08.554
+Zuerst die Aufgabe lesen.
+
+00:08.900 --> 00:15.245
+Gesucht ist, wo f positiv ist, und wo f positiv oder null ist.
+
+00:15.566 --> 00:18.781
+Lösen heißt hier: die passenden Intervalle angeben.
+
+00:22.166 --> 00:30.036
+Erstens die Nullstellen. Teiler von zwölf probieren: f von zwei ist null.
+
+00:30.366 --> 00:32.874
+Die Polynomdivision durch x minus zwei kennst du aus zwei Punkt drei. Sie ergibt x² plus x minus sechs.
+
+00:33.200 --> 00:36.965
+Mit der Lösungsformel: zwei und minus drei.
+
+00:37.300 --> 00:47.869
+Also ist f von x gleich x minus zwei zum Quadrat mal x plus drei. Zwei ist doppelt, minus drei einfach.
+
+00:49.700 --> 00:56.614
+Zweitens die Skizze. Grad drei, Leitkoeffizient positiv: von links unten nach rechts oben.
+
+00:56.933 --> 01:00.055
+Bei minus drei schneidet der Graph, bei zwei berührt er.
+
+01:00.400 --> 01:07.386
+Verbinden: Bei minus drei kommt er von unten und geht nach oben. Bei zwei berührt er die Achse von oben und steigt wieder.
+
+01:07.733 --> 01:17.090
+Drittens ablesen. Oberhalb der x-Achse liegt der Graph zwischen minus drei und zwei, und rechts von zwei.
+
+01:17.433 --> 01:24.912
+Die Zwei gehört nicht dazu, denn dort ist f gleich null, nicht größer als null. Ebenso die minus drei.
+
+01:25.233 --> 01:31.207
+Bei größer gleich zählen die Nullstellen mit. Dann ist alles ab minus drei dabei.
+
+01:33.733 --> 01:42.792
+Merke: Größer null heißt oberhalb der x-Achse, kleiner null unterhalb. Bei größer gleich und kleiner gleich gehören die Nullstellen dazu.

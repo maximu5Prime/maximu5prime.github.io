@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de" data-fach="mathematik">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vielfachheit und Ungleichungen · M11</title>
+  <meta name="description" content="Schneiden oder berühren? Vielfachheit von Nullstellen, Skizze aus dem Term und Ungleichungen mit Skizze – vier Videos mit Fragen zwischendurch.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/static/v2/base.css">
+  <link rel="stylesheet" href="/static/v2/farben.css">
+  <link rel="stylesheet" href="/static/v2/video-quiz.css">
+  <link rel="stylesheet" href="/static/katex/katex.min.css">
+  <script defer src="/static/katex/katex.min.js"></script>
+  <script defer src="/static/katex/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+  <script defer src="/static/v2/aha-lib.js"></script>
+  <script defer src="/static/v2/video-quiz.js"></script>
+</head>
+<body>
+<!-- Video-Seite (07.12.2026), FT11 LB2 2.4 (Lernpfad, Stundenauftrag 148). QR im Skript 2.4: Info A (ohne Marke = #vielfachheit), Info B #ungleichung,
+     Aufgabe 2 #aufgabe2, Aufgabe 3 #aufgabe3. Quelle 04_Kurse/…/04_Vielfachheit_Vorzeichen_Ungleichungen/video/ — nach Neubau mp4 + vtt + jpg hierher
+     kopieren. Musterlösungen zu Skript-Aufgaben: Ausnahme wie beim Wochenpaket LB1 (Konzept LB2, Vikunja #85). -->
+<div class="wrap">
+
+  <nav class="bar">
+    <a class="back" href="/m11/">← M11</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell/Dunkel umschalten">◐</button>
+  </nav>
+
+  <header class="hero">
+    <div class="kurs">M11 · Ganzrationale Funktionen</div>
+    <h1>Schneiden oder <mark>berühren</mark>?</h1>
+    <p>Die Vielfachheit einer Nullstelle verrät den Graphen – und damit, wo $f(x)$ positiv ist.</p>
+  </header>
+
+  <h2 class="etappe"><span>1</span>Anschauen und mitdenken</h2>
+  <div id="vq"></div>
+
+  <details class="warum flach">
+    <summary class="etappe"><span>2</span>Warum?</summary>
+    <div class="warum-inhalt">
+      <div class="schritt"><span>•</span><div>Bei $(x - a)^2$ ist der Faktor links und rechts von $a$ positiv – das Vorzeichen von $f(x)$ wechselt dort nicht. Der Graph berührt die Achse.</div></div>
+      <div class="schritt"><span>•</span><div>Bei $(x - a)$ und $(x - a)^3$ wechselt der Faktor sein Vorzeichen bei $a$ – also auch $f(x)$. Der Graph schneidet die Achse, bei $(x - a)^3$ flach.</div></div>
+      <div class="schritt"><span>•</span><div>Zwischen zwei benachbarten Nullstellen bleibt das Vorzeichen gleich. Deshalb reichen Nullstellen, Vielfachheit und Globalverlauf für die Skizze.</div></div>
+      <div class="schritt"><span>•</span><div>$f(x) > 0$ heißt: Graph oberhalb der $x$-Achse. Die Nullstellen selbst gehören nur bei $\geq$ und $\leq$ dazu.</div></div>
+    </div>
+  </details>
+  <a class="zum-ueben" href="/m11/verpackung/"><span>Escape: Das Verpackungswerk<small>Station 4 – Controlling</small></span><span>→</span></a>
+  <nav class="pager2" aria-label="Themen">
+    <a href="/m11/polynomdivision/"><span>← Voriges Thema</span>Polynomdivision</a>
+  </nav>
+  <footer class="fuss">
+    <span>Mathematik · FOS Technik</span>
+    <span><a href="/">Startseite</a> · <a href="/archiv/">Archiv</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
+  </footer>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var V = function (n) { return { src: 'MT11_2-4_VID_' + n + '.mp4', vtt: 'MT11_2-4_VID_' + n + '.vtt', poster: 'MT11_2-4_VID_' + n + '.jpg' }; };
+  VideoQuiz.mount('vq', { videos: [
+    Object.assign({ id: 'vielfachheit', titel: 'Vielfachheit', stopps: [
+      { vor: 'Die Regel: Ist die Hochzahl', typ: 'wahl', frage: 'Was macht der Graph von $f(x) = (x - 1)^4$ bei $x = 1$?', optionen: ['berührt die $x$-Achse', 'schneidet die $x$-Achse', 'schneidet flach'], richtig: 0,
+        zurueck: 'Hoch drei', erklaerung: '$(x - 1)^4$ ist links und rechts von $1$ positiv: kein Vorzeichenwechsel, der Graph berührt.' },
+      { vor: 'Ein Punkt zur Kontrolle', typ: 'wahl', frage: 'Wo liegt $G_f$ zwischen $-2$ und $2$?', optionen: ['unterhalb der $x$-Achse', 'oberhalb der $x$-Achse', 'erst oberhalb, dann unterhalb'], richtig: 0,
+        zurueck: 'Drittens: An der doppelten', erklaerung: 'Der Graph kommt von unten und berührt bei $-2$ nur – er bleibt unten, bis er bei $2$ die Achse schneidet.' }
+    ] }, V('Vielfachheit')),
+    Object.assign({ id: 'ungleichung', titel: 'Ungleichung mit Skizze', stopps: [
+      { vor: 'Verbinden: Bei minus drei', typ: 'wahl', frage: 'Was macht der Graph von $f(x) = (x - 2)^2(x + 3)$ bei $x = 2$?', optionen: ['berührt die $x$-Achse', 'schneidet die $x$-Achse', 'hat dort keine Nullstelle'], richtig: 0,
+        zurueck: 'Bei minus drei schneidet', erklaerung: '$2$ ist eine doppelte Nullstelle: Der Graph berührt die Achse.' },
+      { vor: 'Die Zwei gehört nicht dazu', typ: 'wahl', frage: 'Gehört $x = 2$ zur Lösungsmenge von $f(x) > 0$?', optionen: ['nein', 'ja'], richtig: 0,
+        zurueck: 'Drittens ablesen', erklaerung: '$f(2) = 0$, und $0 > 0$ ist falsch. Die $2$ fällt heraus.' }
+    ] }, V('Ungleichung')),
+    Object.assign({ id: 'aufgabe2', titel: 'Aufgabe 2', stopps: [
+      { vor: 'Teil b: x steht hoch drei', typ: 'wahl', frage: 'Welche Enden hat der Graph von $g(x) = -0{,}5\,x^3\,(x - 3)$?', optionen: ['beide unten', 'beide oben', 'links unten, rechts oben'], richtig: 0,
+        zurueck: 'Verbinden: von unten', erklaerung: 'Grad $3 + 1 = 4$ ist gerade, die Zahl davor $-0{,}5$ ist negativ: beide Enden unten.' }
+    ] }, V('Aufgabe2')),
+    Object.assign({ id: 'aufgabe3', titel: 'Aufgabe 3', stopps: [
+      { vor: 'Und die Zwei?', typ: 'wahl', frage: 'Gehört $x = 2$ zur Lösungsmenge von $x(x - 2)^2 \\leq 0$?', optionen: ['ja', 'nein'], richtig: 0,
+        zurueck: 'Gesucht ist kleiner gleich', erklaerung: 'Bei $x = 2$ ist $f(x) = 0$, und $0 \\leq 0$ stimmt. Die $2$ gehört als einzelner Punkt dazu.' },
+      { vor: 'Größer null heißt oberhalb', typ: 'wahl', frage: 'Gehört $x = 0$ zur Lösungsmenge von $-x^4 + 9x^2 > 0$?', optionen: ['nein', 'ja'], richtig: 0,
+        zurueck: 'Bei null berührt', erklaerung: '$g(0) = 0$, und $0 > 0$ ist falsch: Die $0$ fällt heraus.' }
+    ] }, V('Aufgabe3'))
+  ] });
+});
+</script>
+</body>
+</html>

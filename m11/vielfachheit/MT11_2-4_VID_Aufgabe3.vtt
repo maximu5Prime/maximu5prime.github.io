@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00.800 --> 00:06.454
+Aufgabe drei. In beiden Teilen gibt es eine doppelte Nullstelle. Genau dort musst du aufpassen.
+
+00:07.800 --> 00:09.654
+Zuerst die Aufgabe lesen.
+
+00:10.000 --> 00:17.846
+Drei Schritte: Nullstellen mit Vielfachheit, eine Skizze, dann die Lösungsmenge.
+
+00:21.966 --> 00:26.730
+Teil a: Es gibt kein absolutes Glied. Also x ausklammern.
+
+00:27.066 --> 00:31.043
+Die Klammer ist eine binomische Formel: x minus zwei zum Quadrat.
+
+00:31.366 --> 00:35.723
+Null ist einfach, zwei ist doppelt.
+
+00:36.066 --> 00:46.167
+Grad drei, positiv: von links unten nach rechts oben. Bei null schneidet der Graph, bei zwei berührt er.
+
+00:46.500 --> 00:55.290
+Gesucht ist kleiner gleich null: Der Graph liegt unterhalb der Achse oder auf ihr. Das ist links von null.
+
+00:55.633 --> 01:03.663
+Und die Zwei? Dort ist f gleich null, und null ist kleiner gleich null. Also gehört die Zwei dazu, als einzelner Punkt.
+
+01:08.200 --> 01:12.361
+Teil b: minus x Quadrat ausklammern.
+
+01:12.700 --> 01:19.741
+Die Klammer ist die dritte binomische Formel: x minus drei mal x plus drei.
+
+01:20.066 --> 01:32.599
+Null ist doppelt, minus drei und drei sind einfach. Grad vier, Leitkoeffizient negativ: beide Enden unten.
+
+01:32.933 --> 01:38.232
+Bei null berührt der Graph die Achse von oben, bei minus drei und drei schneidet er.
+
+01:38.566 --> 01:51.980
+Größer null heißt oberhalb: zwischen minus drei und drei. Aber bei null ist g gleich null, also fällt die Null heraus.
+
+01:52.300 --> 02:00.896
+Die Lösungsmenge sind zwei offene Intervalle: von minus drei bis null und von null bis drei.
+
+02:03.433 --> 02:12.373
+Merke: Schau doppelte Nullstellen genau an. Bei kleiner gleich kommen sie als einzelner Punkt dazu, bei größer null fallen sie heraus.
