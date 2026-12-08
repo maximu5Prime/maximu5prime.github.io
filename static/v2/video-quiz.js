@@ -51,25 +51,28 @@
     // Hinweis im Video, solange eine Frage offen ist; Klick führt zur Frage unter dem Video
     hinweis.addEventListener('click', function () { karte.scrollIntoView({ block: 'center', behavior: 'smooth' }); var f = karte.querySelector('input, .vq-opt, .vq-go'); if (f) f.focus({ preventScroll: true }); });
     function zu() { karte.hidden = true; hinweis.hidden = true; }
-    var aktiv = null, stopps = [], cues = [], lastT = 0, inFrage = false, gesehen = {};
+    var aktiv = null, stopps = [], cues = [], lastT = 0, inFrage = false, offen = null, gesehen = {};
 
-    function zeitVon(prefix, ende) {
+    // Haltezeit = in der Sprechpause vor dem Satz (Mitte der Lücke, höchstens 0,3 s davor) – so muss das Video
+    // beim Anhalten nicht zurückspringen, und der erste Laut des nächsten Satzes ist noch nicht zu hören.
+    function satz(prefix) {
       if (prefix == null) return null;
-      var p = norm(prefix), c = cues.find(function (c) { return norm(c.text).indexOf(p) === 0; });
-      if (!c) { console.warn('video-quiz: Satz nicht gefunden:', prefix); return null; }
-      return ende ? c.end : Math.max(0, c.start - 0.08);
+      var p = norm(prefix), i = cues.findIndex(function (c) { return norm(c.text).indexOf(p) === 0; });
+      if (i < 0) { console.warn('video-quiz: Satz nicht gefunden:', prefix); return null; }
+      var c = cues[i], luecke = i > 0 ? c.start - cues[i - 1].end : c.start;
+      return { start: c.start, halt: Math.max(0, c.start - Math.min(0.3, Math.max(0.05, luecke / 2))) };
     }
 
     function zeigePunkte() {
       var fragen = stopps.filter(function (s) { return s.typ !== 'info'; });
       var ok = fragen.filter(function (s) { return s.status === 'ok'; }).length;
       punkte.textContent = fragen.length ? ok + ' von ' + fragen.length + ' Fragen beim ersten Versuch' : '';
-      var naechste = stopps.find(function (s) { return s.t != null && !s.status && s.t > video.currentTime; });
+      var naechste = stopps.find(function (s) { return s.t != null && !s.erledigt && s.t > video.currentTime; });
       stand.textContent = naechste ? (naechste.typ === 'info' ? 'ℹ Zusatzinfo' : '❓ Frage') + ' bei ' + fmt(naechste.t) : '';
     }
 
     function laden(v, autoplay) {
-      aktiv = v; inFrage = false; zu();
+      aktiv = v; inFrage = false; offen = null; zu();
       if (chips) chips.querySelectorAll('button').forEach(function (b) { b.classList.toggle('aktiv', b.dataset.id === v.id); b.setAttribute('aria-selected', b.dataset.id === v.id); });
       video.innerHTML = '';
       video.poster = v.poster || '';
@@ -81,7 +84,7 @@
       cues = [];
       fetch(v.vtt).then(function (r) { return r.text(); }).then(function (t) {
         cues = parseVTT(t);
-        stopps.forEach(function (s) { s.t = zeitVon(s.vor); s.tz = zeitVon(s.zurueck); });
+        stopps.forEach(function (s) { var a = satz(s.vor), z = satz(s.zurueck); s.t = a && a.halt; s.satz = a && a.start; s.tz = z && z.halt; });
         stopps.sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
         zeigePunkte();
       }).catch(function () { stand.textContent = 'Untertitel fehlen – das Video läuft ohne Fragen.'; });
@@ -99,10 +102,14 @@
       });
     }
 
-    function weiter() { zu(); inFrage = false; lastT = video.currentTime + 0.01; zeigePunkte(); video.play().catch(function () {}); }
+    // Frage verlassen (Weiter/Überspringen): dieser Stopp hält nicht noch einmal an, auch nicht nach Zurückspulen
+    function weiter() {
+      if (offen) { offen.erledigt = true; lastT = Math.max(video.currentTime, offen.t); }
+      zu(); inFrage = false; offen = null; zeigePunkte(); video.play().catch(function () {});
+    }
 
     function frage(s) {
-      inFrage = true;
+      inFrage = true; offen = s;
       if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { /* egal */ } }
       if (video.webkitDisplayingFullscreen) { try { video.webkitExitFullscreen(); } catch (e) { /* egal */ } }
       var kopf = s.typ === 'info' ? '<div class="vq-nr">ℹ Zusatzinfo</div>' : '<div class="vq-nr">Frage ' + stopps.filter(function (x) { return x.typ !== 'info' && x.t <= s.t; }).length + '</div>';
@@ -118,7 +125,7 @@
       katex(karte);
       karte.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       var go = karte.querySelector('.vq-go');
-      if (go) { go.addEventListener('click', function () { s.status = 'gesehen'; weiter(); }); go.focus(); }
+      if (go) { go.addEventListener('click', function () { s.status = 'gesehen'; weiter(); }); go.focus({ preventScroll: true }); }
       var skip = karte.querySelector('.vq-skip');
       if (skip) skip.addEventListener('click', function () { if (!s.status) s.status = 'bad'; weiter(); });
       if (s.typ === 'zahl') {
@@ -153,24 +160,27 @@
           (s.tz != null ? '<button type="button" class="vq-btn vq-back">↺ Stelle noch einmal ansehen</button>' : '');
         akt.querySelector('.vq-skip').addEventListener('click', weiter);
         var bk = akt.querySelector('.vq-back');
-        if (bk) bk.addEventListener('click', function () { zu(); inFrage = false; video.currentTime = s.tz; lastT = s.tz; video.play().catch(function () {}); });
+        if (bk) bk.addEventListener('click', function () { zu(); inFrage = false; offen = null; lastT = s.tz; video.currentTime = s.tz; video.play().catch(function () {}); });
       }
       katex(fb);
       zeigePunkte();
     }
 
-    function wache() {
-      if (!video.paused && !inFrage && aktiv) {
-        var t = video.currentTime;
-        if (t > lastT && t - lastT < 1.5) {
-          var s = stopps.find(function (s) { return s.t != null && s.t > lastT && s.t <= t; });
-          if (s) { video.pause(); video.currentTime = s.t; frage(s); }
-        }
-        lastT = t;
-      }
-      requestAnimationFrame(wache);
+    // Wächter: hält am nächsten offenen Stopp zwischen letzter und jetziger Zeit an (eine Bildlänge vorausschauend).
+    // Gespult wird über seeking/seeked, nicht über einen Zeitsprung – so gehen Stopps auch bei ruckelndem Abspielen nicht verloren.
+    function pruefe() {
+      if (video.paused || video.seeking || inFrage || !aktiv) return;
+      var t = video.currentTime;
+      if (t < lastT) { lastT = t; return; }
+      var s = stopps.find(function (s) { return s.t != null && !s.erledigt && s.t >= lastT && s.t <= t + 0.05; });
+      lastT = t;
+      if (!s) return;
+      video.pause();
+      if (t > s.satz) video.currentTime = s.t;   // nur wenn der Satz schon begonnen hat (z. B. Tab im Hintergrund)
+      frage(s);
     }
-    requestAnimationFrame(wache);
+    (function wache() { pruefe(); requestAnimationFrame(wache); })();
+    video.addEventListener('timeupdate', pruefe);   // läuft auch, wenn der Tab im Hintergrund ist
     video.addEventListener('seeked', function () { if (!inFrage) lastT = video.currentTime; zeigePunkte(); });
     video.addEventListener('play', function () { if (inFrage) video.pause(); });
     video.addEventListener('ended', function () {

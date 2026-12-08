@@ -153,7 +153,7 @@ var STAND = {
   "/static/v2/icons/icon-512.png": "ad691cd9c3",
   "/static/v2/icons/maskable-512.png": "f3c0c05929",
   "/static/v2/video-quiz.css": "dcb9571c85",
-  "/static/v2/video-quiz.js": "ce61591289"
+  "/static/v2/video-quiz.js": "a58f12a640"
 };
 // STAND-ENDE
 
